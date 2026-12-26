@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Essence Affix ใหม่</title>
+<meta name="claude:search" content="ตัวช่วยค้นหา Essence Affix ใหม่ 40 แบบของเกม Binder Town แปลเป็นภาษาไทยแบบเข้าใจง่าย กรองได้ตามอาชีพคลาส 2 สาย Affix ประเภทดาเมจ ช่องสวมใส่ และแมพที่ดรอป แต่ละการ์ดบอกผล ค่า แมพดรอป และสายอาชีพที่เหมาะ มีสรุปตัวเด่นของแต่ละอาชีพ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6fbfb,#0a1a1d);--card:light-dark(#fff,#10272b);--ink:light-dark(#0d2226,#e6f3f3);--mut:light-dark(#4d6a6e,#9bb7ba);--sea:#0e4a52;--sea2:light-dark(#dff1f1,#163a40);--acc:#ff6b4a;--line:light-dark(#d4e6e7,#24464b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Prompt,Sarabun,sans-serif;line-height:1.1;margin:0}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,select,input{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{background:var(--sea);color:#eaf7f6}
+#top h1{font-size:clamp(30px,5vw,48px);font-weight:700}
+#top p{margin:.5em 0 0;color:#bfe0de;max-width:70ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.facts span{background:#ffffff1f;border-radius:999px;padding:4px 12px;font-size:14px}
+.facts b{color:#ffc9bb}
+</style>
+<header id="top" class="band"><div class="wrap">
+<h1>Essence Affix ใหม่ 40 แบบ</h1>
+<p>เลือกอาชีพของคุณ แล้วดูว่า Affix ไหนควรเล็ง ใส่ช่องไหน และไปฟาร์มที่แมพไหน</p>
+<div class="facts">
+<span>Mini-boss <b>4%</b> · Elite 0.05% · มอนทั่วไปแทบไม่ดรอป</span>
+<span>Field Boss <b>42%</b> · Titan 20% · Raid 20%</span>
+<span>แมพประจำวัน โอกาส <b>×2</b></span>
+<span>ใช้ที่ช่าง Reroll · โอกาส <b>30%</b> ได้ตัวที่เล็ง</span>
+<span>ของ Lv 72+ ที่มี Affix 3 แถวขึ้นไป · ชิ้นละไม่เกิน 2 แถว</span>
+</div>
+</div></header>
+
+<style>
+#filters{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row+.row{margin-top:8px}
+.presets button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.presets button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.presets .lbl{font-size:14px;color:var(--mut)}
+select,input{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}
+input{flex:1 1 180px}
+select{flex:1 1 150px;max-width:260px}
+#reset{border:0;background:transparent;color:var(--acc);text-decoration:underline;min-height:44px;cursor:pointer}
+#count{font-size:14px;color:var(--mut);margin-left:auto}
+@media(min-width:900px){#filters{position:sticky}}
+@media(max-width:899px){#filters{position:static}}
+</style>
+<section id="filters" class="band"><div class="wrap">
+<div class="row presets" id="presets"><span class="lbl">ตัวละครของฉัน:</span></div>
+<div class="row">
+<input id="q" type="search" placeholder="ค้นหาชื่อหรือผล เช่น วงสกิล, Vast, พิษ" aria-label="ค้นหา">
+<select id="line" aria-label="อาชีพ"></select>
+<select id="cat" aria-label="สาย Affix"></select>
+</div>
+<div class="row">
+<select id="dmg" aria-label="ประเภท"></select>
+<select id="slot" aria-label="ช่องสวมใส่"></select>
+<select id="map" aria-label="แมพที่ดรอป"></select>
+<select id="sort" aria-label="เรียงตาม">
+<option value="rec">เรียง: แนะนำก่อน</option>
+<option value="cat">เรียง: ตามสาย Affix</option>
+<option value="lv">เรียง: แมพเลเวลต่ำก่อน</option>
+<option value="name">เรียง: ชื่อ A–Z</option>
+</select>
+<button id="reset" type="button">ล้างตัวกรอง</button>
+<span id="count"></span>
+</div>
+</div></section>
+
+<style>
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.card.r2{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.card h3{font-size:19px}
+.pf{font-size:13px;color:var(--mut);font-weight:400;font-family:Sarabun,sans-serif}
+.val{font-family:Prompt,sans-serif;font-size:20px;font-weight:700;white-space:nowrap}
+.eff{font-size:16px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.tag{border-radius:6px;padding:2px 8px;background:var(--sea2)}
+.slot{border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.where{font-size:14px;color:var(--mut)}
+.fit{font-size:14px;border-top:1px dashed var(--line);padding-top:8px}
+.fit b{color:var(--acc)}
+.badge{display:inline-block;background:var(--acc);color:#fff;border-radius:6px;padding:1px 8px;font-size:13px;margin-bottom:2px}
+.badge.b1{background:var(--sea2);color:var(--ink)}
+.cp{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;min-height:36px;padding:2px 10px;cursor:pointer;font-size:14px}
+.empty{padding:40px 0;color:var(--mut)}
+.note{font-size:14px;color:var(--mut);margin-top:16px}
+</style>
+<main class="band"><div class="wrap">
+<div id="list"></div>
+<p class="note">ค่า % ดึงมาจากเว็บ penguinzgear.com/essence (น่าจะเป็นค่าที่ขั้นสูงสุด) ใช้เทียบได้แค่ Affix ผลเดียวกัน คนละผลเทียบกันไม่ได้ เช่น 98% ของ Tremors คือดาเมจระเบิด ส่วน 2.08% ของ Hearty คือ % ของ HP · คำแนะนำอาชีพเป็นความเห็นจากกลไกของแต่ละสาย ยังไม่ได้เทสในเกม</p>
+</div></main>
+
+<style>
+#best{background:var(--sea2)}
+#best h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:6px}
+#best>div>p{margin:0 0 16px;color:var(--mut)}
+#picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.pick{background:var(--card);border-radius:14px;padding:14px 16px}
+.pick h3{font-size:18px;margin-bottom:8px}
+.pick ol{margin:0;padding-left:1.3em}
+.pick li{margin:4px 0}
+.pick small{color:var(--mut)}
+</style>
+<section id="best" class="band"><div class="wrap">
+<h2>ตัวเด่นของแต่ละตัวละคร</h2>
+<p>5 ตัวที่ควรเล็งก่อน เรียงจากคุ้มที่สุด พร้อมช่องที่ใส่ได้และแมพที่ดรอป</p>
+<div id="picks"></div>
+</div></section>
+
+<script>
+{
+const LINES={Aegis:'Aegis (Knight)',Spellbreaker:'Spellbreaker (Knight)',Cleaver:'Cleaver (Warrior)',Duelist:'Duelist (Warrior)',Markbow:'Markbow (Scout)',Trapper:'Trapper (Scout)',Dusk:'Dusk (Rogue)',Venomblade:'Venomblade (Rogue)',Scribe:'Scribe (Mage)',Stormcaller:'Stormcaller (Mage)',Dawn:'Dawn (Acolyte)',Inquisitor:'Inquisitor (Acolyte)',Herd:'Herd (Summoner)',Reaper:'Reaper (Summoner)'};
+const MINE=[['Markbow','Markbow PvP',['of Volleys','Concentrated','Exacting','Aloof','Quivered']],['Dusk','Dusk ฟาร์ม',['Hammering','Sprawling','Vast','of Eruption','Territorial']],['Reaper','Reaper ฟาร์ม',['Auguring','Hammering','Sprawling','Roving','Vast']],['Venomblade','Venomblade ฟาร์ม',['Virulent','Festering','of Combustion','Sprawling','of Hunger']],['Scribe','Scribe',['Auguring','of Tremors','of the Cistern','Sprawling','Aloof']],['Cleaver','Cleaver',['of Tremors','Sundering','Sprawling','Brisk','of Hunger']]];
+const CATS=['สายวงสกิล','สายเลือดไหล','สายสตัน','สายโล่','สายซัพพอร์ต','สายเดินยิง','สายตีถี่','สายนักล่า'];
+const DMG={b:'ATK + MATK',p:'ATK (กายภาพ)',m:'MATK (เวท)',d:'ป้องกัน / ฟื้นฟู'};
+const ALL=Object.keys(LINES);
+const R=(two,one)=>{const o={};(one||[]).forEach(l=>o[l]=1);(two||[]).forEach(l=>o[l]=2);return o};
+// n, ps(P/S), v, c(cat idx), d, map, lv, e(Thai), s(slots), r(rec), w(why)
+const A=[
+['Vast','P','19.5%',0,'b','Tidepool Terraces',119,'วงสกิลกว้างขึ้น 19.5% ดูดและโดนมอนได้มากขึ้น',['อาวุธ','สร้อย'],R(['Dusk','Reaper','Venomblade','Scribe','Stormcaller'],['Herd','Trapper','Markbow','Cleaver']),'สายที่ฟาร์มด้วยสกิลวง'],
+['Sprawling','P','22.1%',0,'b','Tidepool Terraces',119,'สกิลที่โดนศัตรู 3 ตัวขึ้นไป แรงขึ้น 22.1%',['อาวุธ','สร้อย'],R(['Dusk','Reaper','Venomblade','Scribe','Stormcaller','Herd','Trapper'],['Markbow','Cleaver','Spellbreaker','Dawn']),'ฟาร์มมอนเป็นฝูง'],
+['Territorial','P','20.8%',0,'b','Drowned Forum',105,'ตีศัตรูที่ยืนอยู่ในวงสกิลของคุณ แรงขึ้น 20.8%',['แหวน','สร้อย'],R(['Dusk','Reaper','Venomblade','Trapper'],['Scribe','Stormcaller','Markbow','Herd']),'มีวงค้างบนพื้นแทบตลอด'],
+['of Eruption','S','46%',0,'b','Tidepool Terraces',119,'วงสกิลหมดเวลาแล้วระเบิดซ้ำ 46% (ทุก 1 วิ)',['อาวุธ','สร้อย','ปาก'],R(['Dusk','Reaper','Venomblade'],['Trapper','Scribe','Stormcaller']),'ใช้วงหลายอันต่อเนื่อง'],
+['of Sacred Ground','S','3.12%',0,'d','Drowned Forum',105,'ยืนในวงสกิล ฟื้น HP 3.12% ทุก 1 วิ',['เกราะ','รองเท้า','หมวก'],R([],['Dusk','Reaper','Venomblade','Aegis','Dawn']),'ยืนกลางวงตัวเองบ่อย'],
+['Festering','P','26%',1,'b','Brinewick Saltworks',115,'ดาเมจเลือดไหล พิษ และไฟ แรงขึ้น 26%',['อาวุธ','ปาก'],R(['Venomblade'],['Dusk','Cleaver','Inquisitor']),'ดาเมจหลักมาจากพิษ / เลือดไหล'],
+['Virulent','P','42.9%',1,'p','Leviathan Spine',123,'เลือดไหล พิษ ไฟ ติดคริได้ (42.9% ของค่าคริ)',['อาวุธ','แหวน','หน้า'],R(['Venomblade'],['Dusk','Cleaver']),'สายกายภาพที่มีคริสูงและพิษเยอะ'],
+['of Combustion','S','39%',1,'b','Leviathan Spine',123,'ติดเลือดไหล / พิษ / ไฟครบ 5 ที ระเบิด 39% (ทุก 1 วิ)',['อาวุธ','แหวน','หน้า'],R(['Venomblade'],['Dusk','Cleaver','Inquisitor']),'ซ้อนพิษได้หลายชั้นเร็ว'],
+['of Hunger','S','15.6%',1,'d','Leviathan Spine',123,'HP ต่ำกว่า 80% ตีแล้วดูดเลือด 15.6%',['เกราะ','เข็มขัด','มือรอง','หน้า'],R(['Venomblade'],['Cleaver','Duelist','Reaper','Dusk']),'สายประชิดที่โดนตีบ่อย'],
+['Lithe','P','3.3%',1,'p','Brinewick Saltworks',115,'FLEE ทุก 100 ได้คริเพิ่ม 3.3%',['แหวน','หน้า'],R(['Dusk','Venomblade'],['Markbow','Duelist']),'Rogue มี FLEE สูง'],
+['of Tremors','S','98%',2,'b','Stormrail Causeway',107,'ทำให้สตัน ตรึง หรือแช่แข็ง แล้วระเบิดรอบเป้า 98% (ทุก 3 วิ)',['อาวุธ','แหวน','สร้อย'],R(['Cleaver','Scribe','Trapper'],['Reaper','Venomblade','Dusk','Spellbreaker','Aegis','Inquisitor']),'มีสกิลคุมเป้าใช้บ่อย'],
+['of Dominance','S','32.5%',2,'d','Pearlgrave Trench',120,'ศัตรูที่ติดสตัน ตรึง แช่แข็ง ตีคุณเบาลง 32.5%',['รองเท้า','เข็มขัด','หมวก','มือรอง'],R([],['Aegis','Cleaver','Scribe','Trapper']),'คุมเป้าบ่อยและต้องรับดาเมจ'],
+['Concentrated','P','20.8%',2,'b','Stormrail Causeway',107,'สกิลที่โดนตัวเดียว แรงขึ้น 20.8%',['แหวน','ปาก'],R(['Markbow','Duelist'],['Dusk','Venomblade','Inquisitor','Scribe']),'PvP 1 ต่อ 1 และตีบอส'],
+['Patient','P','18.2%',2,'b','Pearlgrave Trench',120,'สกิลคูลดาวน์ 12 วิขึ้นไป แรงขึ้น 18.2%',['ปาก'],R([],['Markbow','Dusk','Venomblade','Reaper','Scribe','Cleaver']),'ท่าปิดคูลดาวน์ยาว เช่น Vanishing Point, Heaven\'s Arrow'],
+['of Unbending Will','S','32.5%',2,'d','Pearlgrave Trench',120,'โดนสตัน ตรึง กลัว ได้โล่ 32.5% (ทุก 10 วิ)',['เกราะ','รองเท้า','เข็มขัด','หมวก'],R([],['Cleaver','Duelist','Dusk','Aegis','Markbow']),'PvP โดนคุมบ่อย'],
+['Shieldborne','P','9.8%',3,'b','Kelpgate Locks',125,'ตอนมีโล่ ดาเมจเพิ่ม 9.8%',['แหวน','สร้อย','หน้า'],R(['Aegis','Spellbreaker'],['Dawn','Reaper']),'มีโล่ติดตัวเกือบตลอด'],
+['Layered','P','52%',3,'d','Coralstep Plateau',103,'โล่ที่ได้รับหนาขึ้น 52%',['เกราะ','รองเท้า','มือรอง'],R(['Aegis','Dawn'],['Spellbreaker','Reaper','Herd']),'ใช้สกิลโล่ (Reaper: Bone Armor / Soul Ward)'],
+['Shimmering','P','10.4%',3,'d','Kelpgate Locks',125,'ไม่โดนตี 6 วิ ได้โล่ 10.4%',['เกราะ','รองเท้า','เข็มขัด','มือรอง','หมวก'],R([],['Markbow','Scribe','Stormcaller','Trapper']),'สายยิงไกลที่ไม่ค่อยโดนตี'],
+['Glinting','P','0.78%',3,'d','Kelpgate Locks',125,'ติดคริแล้วได้โล่ 0.78% (สะสมได้)',['มือรอง','หมวก','หน้า'],R([],['Dusk','Markbow','Duelist']),'สายกายภาพคริถี่ (เวทคริไม่ได้)'],
+['Ironhewn','P','17.6%',3,'b','Coralstep Plateau',103,'เอา DEF 17.6% มาบวก ATK และ MATK',['แหวน','สร้อย'],R(['Aegis','Spellbreaker'],['Cleaver','Dawn']),'สายถึก DEF สูง'],
+['of Heralds','S','11.2%',4,'b','Lanternrice Delta',101,'ใช้สกิลบัฟ ฮีล หรือโล่ แล้วดาเมจเพิ่ม 11.2% นาน 3 วิ',['สร้อย','ปาก','หน้า'],R(['Dawn','Inquisitor'],['Herd','Reaper','Dusk','Cleaver','Aegis']),'กดสกิลบัฟบ่อย (Shade Clone, Wraith Form)'],
+['of Relief','S','7.8%',4,'d','Tidemill Expanse',121,'ใช้สกิลคูลดาวน์ 12 วิขึ้นไป ฮีล 7.8% (ทุก 4 วิ)',['เกราะ','รองเท้า','หมวก','หน้า'],R([],['Aegis','Dawn','Reaper','Dusk']),'มีสกิลคูลดาวน์ยาวหลายตัว'],
+['Nourished','P','39%',4,'d','Lanternrice Delta',101,'ได้รับฮีลแรงขึ้น 39%',['เกราะ','เข็มขัด','หมวก'],R([],['Aegis','Dawn','Inquisitor','Cleaver','Venomblade','Reaper']),'มีฮีลหรือดูดเลือดเยอะ'],
+['of the Cistern','S','4.7%',4,'m','Tidemill Expanse',121,'เอา MP สูงสุด 4.7% มาบวก MATK',['แหวน','สร้อย','ปาก'],R(['Scribe','Stormcaller'],['Dawn','Inquisitor','Herd','Reaper']),'สายเวท MP เยอะ'],
+['of Deep Waters','S','11.1%',4,'d','Tidemill Expanse',121,'เอา MP สูงสุด 11.1% มาบวก HP สูงสุด',['เกราะ','เข็มขัด','หมวก'],R([],['Scribe','Stormcaller','Dawn','Inquisitor','Herd']),'สายเวทตัวบาง'],
+['Roving','P','45.5%',5,'b','Gullrock Rookery',122,'เดินครบ 0.5 วิ สกิลถัดไปแรงขึ้น 45.5% นาน 1 วิ (ทุก 2 วิ)',['แหวน','สร้อย','หน้า'],R(['Reaper'],['Trapper','Stormcaller','Venomblade','Dusk','Markbow']),'ขยับตลอด (Markbow ที่ใช้ Stillshot ไม่เข้ากัน)'],
+['Aloof','P','13%',5,'b','Moonpool Gardens',113,'ไม่มีศัตรูประชิดตัว ดาเมจเพิ่ม 13%',['แหวน','สร้อย'],R(['Markbow','Trapper','Scribe','Stormcaller'],['Herd']),'ยืนยิงไกล'],
+['Willowy','P','19.5%',5,'d','Moonpool Gardens',113,'ศัตรูตีพลาด ฟื้น HP 19.5% (ทุก 6 วิ)',['รองเท้า','เข็มขัด','หน้า'],R(['Dusk','Venomblade'],['Markbow','Duelist']),'หลบเก่ง (Rogue หลบ +45% ใน PvP)'],
+['Quivered','P','10.4%',5,'d','Gullrock Rookery',122,'ใช้สกิลยิง ได้โล่ 10.4% นาน 3 วิ (ทุก 4 วิ)',['รองเท้า','เข็มขัด','มือรอง'],R(['Markbow','Trapper'],[]),'ใช้สกิลยิงตลอด'],
+['of Volleys','S','52%',5,'p','Gullrock Rookery',122,'สกิลยิงโดนเป้า ยิงแถมอีก 1 ลูก 52% (ทุก 0.5 วิ)',['อาวุธ'],R(['Markbow','Trapper'],[]),'สายธนูโดยตรง'],
+['Sundering','P','5.2%',6,'p','Shellforge Basin',110,'ตีโดนแล้วลดเกราะเป้า 5.2% (ซ้อนได้ 5 ชั้น)',['อาวุธ','แหวน','สร้อย'],R(['Dusk','Duelist','Cleaver'],['Venomblade','Markbow']),'ตีหลายฮิตใส่เป้าเดิม'],
+['Hammering','P','32.5%',6,'b','Shellforge Basin',110,'สกิลหลายฮิต ฮิตที่ 3 ขึ้นไปแรงขึ้น 32.5%',['อาวุธ','แหวน'],R(['Dusk','Reaper','Venomblade'],['Stormcaller','Markbow','Duelist','Trapper']),'สกิล 4–14 ฮิต (Flurry, Night Spiral, Harvest Spin)'],
+['Brisk','P','28.6%',6,'b','Bellglass Cathedral',124,'เอาสปีดตี 28.6% มาบวก ATK และ MATK',['แหวน','ปาก','หน้า'],R(['Dusk'],['Duelist','Venomblade','Reaper','Cleaver']),'สปีดตีสูง (Adrenaline, วิญญาณของ Reaper)'],
+['Exacting','P','7.8%',6,'p','Bellglass Cathedral',124,'HIT ทุก 100 ได้ดาเมจคริเพิ่ม 7.8%',['อาวุธ','ปาก','หน้า'],R(['Markbow'],['Dusk','Duelist','Trapper']),'HIT สูงและคริบ่อย'],
+['Auguring','P','85.8%',6,'m','Bellglass Cathedral',124,'เอาค่าคริ 85.8% มาบวก Spell Amp',['แหวน','สร้อย','ปาก'],R(['Scribe','Stormcaller','Reaper'],['Herd','Dawn','Inquisitor']),'สายเวทคริไม่ได้ ตัวนี้เปลี่ยนคริเป็นดาเมจเวทแทน'],
+['Packbound','P','26%',7,'b','The Inverted Sea',117,'ตีเป้าเดียวกับสัตว์อัญเชิญ ดาเมจเพิ่ม 26%',['สร้อย','ปาก'],R(['Herd'],['Reaper','Trapper']),'มีสัตว์อัญเชิญ / Thrall สู้ด้วย'],
+['Winnowing','P','15.6%',7,'b','Wreckwake Coast',99,'ตีมอนธรรมดา ดาเมจเพิ่ม 15.6%',['อาวุธ','ปาก'],R([],ALL),'ทุกสายที่ฟาร์มมอนธรรมดา'],
+['Pursuing','P','14%',7,'b','The Inverted Sea',117,'ตีศัตรูที่กำลังวิ่ง ดาเมจเพิ่ม 14%',['อาวุธ','หน้า'],R([],['Markbow','Duelist','Dusk','Reaper','Trapper']),'PvP ไล่ล่าคนหนี'],
+['Baiting','P','15%',7,'b','The Inverted Sea',117,'ตีศัตรูที่โดนยั่วยุ ดาเมจเพิ่ม 15%',['แหวน'],R([],['Aegis','Spellbreaker','Venomblade','Herd','Reaper']),'มีสกิลยั่วยุ (Toxic Mirage, Grave Guardian)'],
+['Hearty','P','2.08%',7,'b','Wreckwake Coast',99,'เอา HP สูงสุด 2.08% มาบวก ATK และ MATK',['แหวน','สร้อย','ปาก'],R([],['Cleaver','Aegis','Markbow','Reaper','Spellbreaker']),'บิ้ว HP สูง (VIT เยอะ)']
+].map(([n,ps,v,c,d,map,lv,e,s,r,w])=>({n,ps,v,c,d,map,lv,e,s,r,w}));
+
+const $=i=>document.getElementById(i);
+const opt=(el,first,arr)=>{el.innerHTML=`<option value="">${first}</option>`+arr.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')};
+opt($('line'),'ทุกอาชีพ',ALL.map(l=>[l,LINES[l]]));
+opt($('cat'),'ทุกสาย Affix',CATS.map((c,i)=>[i,c]));
+opt($('dmg'),'ทุกประเภท',[['atk','ใช้กับสายกายภาพ'],['matk','ใช้กับสายเวท'],['d','ป้องกัน / ฟื้นฟู']]);
+const SLOTS=['อาวุธ','มือรอง','หมวก','หน้า','ปาก','สร้อย','เกราะ','เข็มขัด','รองเท้า','แหวน'];
+opt($('slot'),'ทุกช่อง',SLOTS.map(s=>[s,s]));
+const MAPS=[...new Map(A.map(a=>[a.map,a.lv])).entries()].sort((x,y)=>x[1]-y[1]);
+opt($('map'),'ทุกแมพ',MAPS.map(([m,l])=>[m,`${m} (Lv ${l}–${l+3})`]));
+$('presets').insertAdjacentHTML('beforeend',MINE.map(([l,t])=>`<button type="button" data-l="${l}">${t}</button>`).join(''));
+
+const ids=['q','line','cat','dmg','slot','map','sort'];
+try{const s=JSON.parse(localStorage.getItem('essF')||'{}');ids.forEach(i=>{if(s[i]!=null)$(i).value=s[i]})}catch(e){}
+
+const tagC=['#2f8f9d','#c0392b','#8e6bd1','#3b7dd8','#2e9e6a','#d98a1f','#d1497f','#5b7a2e'];
+function card(a,line){
+  const lvl=line?(a.r[line]||0):0;
+  const fit=Object.entries(a.r).filter(([,x])=>x===2).map(([l])=>l);
+  const ok=Object.entries(a.r).filter(([,x])=>x===1).map(([l])=>l);
+  const fitTxt=Object.keys(a.r).length===ALL.length&&!fit.length?'ทุกสาย':(fit.length?`<b>${fit.join(', ')}</b>`:'')+(fit.length&&ok.length?' · ':'')+(ok.length?ok.join(', '):'');
+  return `<article class="card ${lvl===2?'r2':''}">
+${line&&lvl?`<span class="badge ${lvl===1?'b1':''}">${lvl===2?'แนะนำมากสำหรับ '+line:'ใช้ได้กับ '+line}</span>`:''}
+<div class="top"><h3>${a.n} <span class="pf">${a.ps==='P'?'Prefix':'Suffix'}</span></h3><span class="val">${a.v}</span></div>
+<div class="eff">${a.e}</div>
+<div class="meta"><span class="tag" style="box-shadow:inset 3px 0 0 ${tagC[a.c]}">${CATS[a.c]}</span><span class="tag">${DMG[a.d]}</span></div>
+<div class="meta">${a.s.map(s=>`<span class="slot">${s}</span>`).join('')}</div>
+<div class="where">ดรอปที่ ${a.map} · Lv ${a.lv}–${a.lv+3}</div>
+<div class="fit">เหมาะกับ: ${fitTxt}<br><small>${a.w}</small></div>
+<div><button class="cp" type="button" data-c="${a.n.replace(/^of (the )?/,'')} Essence">คัดลอกชื่อ Essence</button></div>
+</article>`}
+
+function render(){
+  const f={};ids.forEach(i=>f[i]=$(i).value);
+  try{localStorage.setItem('essF',JSON.stringify(f))}catch(e){}
+  document.querySelectorAll('#presets button').forEach(b=>b.classList.toggle('on',b.dataset.l===f.line));
+  const q=f.q.trim().toLowerCase();
+  let L=A.filter(a=>(!q||(a.n+' '+a.e+' '+CATS[a.c]+' '+a.map).toLowerCase().includes(q))
+    &&(f.cat===''||a.c==+f.cat)
+    &&(!f.dmg||(f.dmg==='d'?a.d==='d':f.dmg==='atk'?(a.d==='p'||a.d==='b'):(a.d==='m'||a.d==='b')))
+    &&(!f.slot||a.s.includes(f.slot))&&(!f.map||a.map===f.map)
+    &&(!f.line||a.r[f.line]));
+  const sv=a=>parseFloat(a.v);
+  const by={rec:(x,y)=>(f.line?(y.r[f.line]||0)-(x.r[f.line]||0):(Object.values(y.r).filter(v=>v===2).length-Object.values(x.r).filter(v=>v===2).length))||x.c-y.c,
+    cat:(x,y)=>x.c-y.c||x.n.localeCompare(y.n),lv:(x,y)=>x.lv-y.lv||x.c-y.c,name:(x,y)=>x.n.replace(/^of (the )?/,'').localeCompare(y.n.replace(/^of (the )?/,''))};
+  L.sort(by[f.sort]||by.rec);
+  $('count').textContent=`พบ ${L.length} / ${A.length} แบบ`;
+  $('list').innerHTML=L.length?L.map(a=>card(a,f.line)).join(''):'<p class="empty">ไม่พบ Affix ที่ตรงกับตัวกรอง ลองล้างตัวกรองบางอัน</p>';
+}
+
+$('picks').innerHTML=MINE.map(([l,t,p])=>{
+  const top=p.map(n=>A.find(a=>a.n===n));
+  return `<div class="pick"><h3>${t}</h3><ol>${top.map(a=>`<li><b>${a.n}</b> — ${a.e}<br><small>${a.s.join(' · ')} · ${a.map}</small></li>`).join('')}</ol></div>`}).join('');
+
+ids.forEach(i=>$(i).addEventListener(i==='q'?'input':'change',render));
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('line').value=$('line').value===b.dataset.l?'':b.dataset.l;render()});
+$('reset').addEventListener('click',()=>{ids.forEach(i=>$(i).value=i==='sort'?'rec':'');render()});
+$('list').addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='คัดลอกแล้ว'}catch(err){b.textContent=b.dataset.c}setTimeout(()=>b.textContent='คัดลอกชื่อ Essence',1500)});
+render();
+}
+</script>
+</body>
+</html>
