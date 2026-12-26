@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Node War สรุปกติกา</title>
+<meta name="claude:search" content="สรุประบบ Node War และวอปราสาทของเกม Binder Town เป็นภาษาไทยแบบภาพ มีผังสนามจำลอง เส้นเวลา 30 นาที แต้มจากการถือเสา ไข่มุก อสูร Anchorhorn กติกาการลง รางวัล โหนดและบัฟ และทางไปวอปราสาท">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6fbfb,#0a1a1d);--card:light-dark(#fff,#10272b);--ink:light-dark(#0d2226,#e6f3f3);--mut:light-dark(#4d6a6e,#9bb7ba);--sea:#0e4a52;--line:light-dark(#d4e6e7,#24464b);--teal:light-dark(#d6f1e9,#12443b);--tealI:light-dark(#0f6e56,#9fe1cb);--amb:light-dark(#fae6c5,#4a3310);--ambI:light-dark(#854f0b,#fac775);--pur:light-dark(#e6e4fb,#2e2a63);--purI:light-dark(#3c3489,#cecbf6);--gry:light-dark(#ececec,#2b3a3c);--gryI:light-dark(#444,#d1d1d1);--acc:#ff6b4a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Prompt,Sarabun,sans-serif;line-height:1.15;margin:0}
+.band{padding:clamp(22px,4vw,44px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{background:var(--sea);color:#eaf7f6}
+#top h1{font-size:clamp(30px,5vw,46px)}
+#top p{margin:.5em 0 0;color:#bfe0de;max-width:70ch}
+nav{display:flex;gap:14px;font-size:15px;margin-bottom:14px}
+nav a{color:#bfe0de}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{background:#ffffff1f;border-radius:999px;padding:4px 12px;font-size:14px}
+.chips b{color:#ffc9bb}
+</style>
+<header id="top" class="band"><div class="wrap">
+<nav><a href="./">Essence Affix</a><a href="./nodewar.html" aria-current="page"><b>Node War</b></a></nav>
+<h1>Node War: ยืนถือเสาให้นานที่สุด</h1>
+<p>แต้มส่วนใหญ่มาจากการยืนในวงเสา และ 3 นาทีสุดท้ายได้แต้มสองเท่า ฆ่าคนไม่ได้แต้ม</p>
+<div class="chips"><span>จันทร์–ศุกร์ <b>21:00–21:30</b></span><span>Lv <b>100+</b> · ผูกบัญชี · อยู่กิลด์ 3 วัน</span><span>ตาย<b>ไม่เสียอะไร</b></span><span>AUTO ปิด · ยาใช้ได้</span></div>
+</div></header>
+
+<style>
+.map{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:760px){.map{grid-template-columns:1fr}}
+.map svg{width:100%;height:auto;display:block}
+.map text{font-family:Sarabun,sans-serif}
+.leg h3{font-size:20px;margin-bottom:10px}
+.leg ul{list-style:none;margin:0 0 18px;padding:0}
+.leg li{display:flex;gap:10px;align-items:center;margin:8px 0}
+.leg i{flex:none;width:16px;height:16px;border-radius:4px}
+.leg ol{margin:0;padding-left:1.2em}.leg ol li{display:list-item}
+.small{font-size:14px;color:var(--mut)}
+</style>
+<section class="band"><div class="wrap map">
+<svg viewBox="0 0 400 420" role="img" aria-label="ผังสนาม Node War แบบจำลอง">
+<rect x="4" y="4" width="392" height="412" rx="14" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="7 5"/>
+<g font-size="14" text-anchor="middle">
+<g><rect x="16" y="16" width="108" height="50" rx="8" fill="var(--gry)"/><text x="70" y="37" fill="var(--gryI)" font-weight="600">ฐานกิลด์ A</text><text x="70" y="56" fill="var(--gryI)" font-size="12">เกิด 5–12 วิ</text></g>
+<g><rect x="276" y="16" width="108" height="50" rx="8" fill="var(--gry)"/><text x="330" y="37" fill="var(--gryI)" font-weight="600">ฐานกิลด์ B</text><text x="330" y="56" fill="var(--gryI)" font-size="12">เกิด 5–12 วิ</text></g>
+<g><rect x="16" y="354" width="108" height="50" rx="8" fill="var(--gry)"/><text x="70" y="375" fill="var(--gryI)" font-weight="600">ฐานกิลด์ C</text><text x="70" y="394" fill="var(--gryI)" font-size="12">ถ้ามี 3–4 กิลด์</text></g>
+<g><rect x="276" y="354" width="108" height="50" rx="8" fill="var(--gry)"/><text x="330" y="375" fill="var(--gryI)" font-weight="600">ฐานกิลด์ D</text><text x="330" y="394" fill="var(--gryI)" font-size="12">ถ้ามี 4 กิลด์</text></g>
+<circle cx="200" cy="210" r="62" fill="var(--teal)"/>
+<circle cx="200" cy="210" r="44" fill="none" stroke="#7F77DD" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="200" y="205" fill="var(--tealI)" font-weight="600">เสากลาง</text><text x="200" y="225" fill="var(--purI)" font-size="12">อสูรเกิดที่นี่</text>
+<circle cx="200" cy="100" r="34" fill="var(--teal)"/><text x="200" y="105" fill="var(--tealI)" font-weight="600">เสานอก</text>
+<circle cx="200" cy="320" r="34" fill="var(--teal)"/><text x="200" y="325" fill="var(--tealI)" font-weight="600">เสานอก</text>
+<circle cx="318" cy="158" r="24" fill="none" stroke="#1D9E75" stroke-width="1.5" stroke-dasharray="4 3"/><text x="318" y="162" fill="var(--tealI)" font-size="12">จุดใหม่</text>
+<path d="M234 94 Q284 92 302 136" fill="none" stroke="#1D9E75" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M296 128 L303 140 L308 127" fill="none" stroke="#1D9E75" stroke-width="1.5"/>
+<g fill="#EF9F27"><circle cx="112" cy="194" r="9"/><circle cx="112" cy="228" r="9"/><circle cx="290" cy="222" r="9"/></g>
+<path d="M106 183 L80 76" fill="none" stroke="#BA7517" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M74 86 L79 73 L87 84" fill="none" stroke="#BA7517" stroke-width="1.5"/>
+</g>
+</svg>
+<div class="leg">
+<h3>วิธีได้แต้ม</h3>
+<ul>
+<li><i style="background:#1D9E75"></i>ยืนในวงเสา: 1 แต้มทุก 2 วิ (30 แต้ม/นาที)</li>
+<li><i style="background:#D85A30"></i>3 นาทีสุดท้าย: แต้ม ×2</li>
+<li><i style="background:#EF9F27"></i>แบกไข่มุกถึงฐาน: ลูกละ +30</li>
+<li><i style="background:#7F77DD"></i>อสูร Anchorhorn ดาเมจสูงสุด: +60 ต่อครั้ง</li>
+<li><i style="background:#878787"></i>ฆ่าคน: 0 แต้ม</li>
+</ul>
+<h3>ลูกเล่น ช่วงละ 10 นาที</h3>
+<ol>
+<li>เสาย้ายที่ 4 ครั้ง เตือนก่อน 30 วิ</li>
+<li>ไข่มุก 3 ลูก คนแบกเดินช้า ใช้สกิลไม่ได้</li>
+<li>อสูรเกิด 2 ครั้ง ชนะแล้วเฝ้าเสากลาง 1 นาที</li>
+</ol>
+<p class="small">ผังจำลองจากกติกาในวิกิ ตำแหน่งจริงในเกมอาจต่างไป · โหนดใหญ่มีเสานอก 2 ต้น · สุ่มลำดับลูกเล่นใหม่ทุกวอ</p>
+</div>
+</div></section>
+
+<style>
+.sec h2{font-size:clamp(22px,3vw,30px);margin-bottom:14px}
+.tl{display:flex;height:52px;border-radius:10px;overflow:hidden}
+.tl div{display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;padding:0 4px}
+.tlx{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}
+.br{display:grid;grid-template-columns:170px minmax(0,1fr) 90px;gap:10px;align-items:center;margin:10px 0}
+.br .bar{height:22px;border-radius:5px}
+.br b{text-align:right}
+@media(max-width:560px){.br{grid-template-columns:120px minmax(0,1fr) 72px;font-size:14px}}
+</style>
+<section class="band sec" style="background:var(--card)"><div class="wrap">
+<h2>เส้นเวลา 30 นาที</h2>
+<div class="tl">
+<div style="flex:10;background:var(--teal);color:var(--tealI)">ลูกเล่นที่ 1 · 10 นาที</div>
+<div style="flex:10;background:#9FE1CB;color:#04342C">ลูกเล่นที่ 2 · 10 นาที</div>
+<div style="flex:7;background:var(--teal);color:var(--tealI)">ลูกเล่นที่ 3</div>
+<div style="flex:3;background:#D85A30;color:#fff">×2</div>
+</div>
+<div class="tlx"><span>21:00</span><span>21:10</span><span>21:20</span><span>21:27</span><span>21:30</span></div>
+
+<h2 style="margin-top:32px">แต้มเทียบกัน</h2>
+<div class="br"><span>ถือเสา 1 นาที</span><div class="bar" style="width:17%;background:#1D9E75"></div><b>30</b></div>
+<div class="br"><span>ถือเสา 3 นาทีสุดท้าย</span><div class="bar" style="width:100%;background:#D85A30"></div><b>180</b></div>
+<div class="br"><span>อสูร 1 ครั้ง</span><div class="bar" style="width:33%;background:#7F77DD"></div><b>60</b></div>
+<div class="br"><span>ไข่มุก 1 ลูก</span><div class="bar" style="width:17%;background:#EF9F27"></div><b>30</b></div>
+<div class="br"><span>ฆ่าศัตรู</span><div class="bar" style="width:1%;background:#878787"></div><b>0</b></div>
+<p class="small">อสูร 1 ครั้งมีค่าเท่าถือเสา 2 นาที บวกอสูรเฝ้าเสากลางให้อีก 1 นาที · ไข่มุก 1 ลูกเท่าถือเสา 1 นาที</p>
+</div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.cd h3{font-size:18px;margin-bottom:6px}
+.cd p{margin:0}
+.win{border-color:#1D9E75;box-shadow:0 0 0 1px #1D9E75}
+.pill{display:inline-block;border-radius:999px;padding:4px 12px;font-size:14px;margin:4px 6px 4px 0}
+</style>
+<section class="band sec"><div class="wrap">
+<h2>วิธีเล่นแต่ละช่วง</h2>
+<div class="grid">
+<div class="cd"><h3>เสาย้ายที่</h3><p>พอขึ้นเตือน 30 วิ ส่ง 1–2 คนไปยืนรอจุดใหม่ก่อน วางสกิลวงหรือกับดักดักไว้</p></div>
+<div class="cd"><h3>แบกไข่มุก</h3><p>ส่งแค่ 1 คนแบก + 1 คนคุ้ม ที่เหลือยืนเสาต่อ ถ้ามีศัตรูใกล้อย่าเพิ่งเก็บ</p></div>
+<div class="cd"><h3>อสูร Anchorhorn</h3><p>รวมตัวยิงระเบิดดาเมจพร้อมกัน ต้องทำดาเมจอย่างน้อย 5% และมากที่สุด ระวังโดนทุบ 12–20%</p></div>
+<div class="cd win"><h3>3 นาทีสุดท้าย</h3><p>เก็บคูลดาวน์ใหญ่ไว้ใช้ อย่าตาย ทุกคนเข้าวง คุมให้ติด เพราะอมตะกันตายไม่ทำงานตอนโดนสตัน ใบ้ แช่แข็ง</p></div>
+</div>
+
+<h2 style="margin-top:32px">จัดทีมโหนดเล็ก 5 คน</h2>
+<div class="grid">
+<div class="cd"><h3>2 คนยืนเสา</h3><p>สายถึก เช่น Cleaver (Unstoppable กันสตัน), Aegis, Spellbreaker</p></div>
+<div class="cd"><h3>1 คนคุมวง</h3><p>สายวงหรือคุมเป้า เช่น Scribe (แช่แข็ง 2 วิ), Trapper, Venomblade</p></div>
+<div class="cd"><h3>1 คนดึงคน</h3><p>สายกระชาก เช่น Reaper (Reaper's Chain), Stormcaller (Spark Volley)</p></div>
+<div class="cd"><h3>1 ตัวยิงหรือฮีล</h3><p>ตีอสูรให้ดาเมจสูงสุด เช่น Markbow หรือ Dawn ฮีลคนยืนเสา</p></div>
+</div>
+<p class="small">โหนดใหญ่ 10 คน: ใช้สัดส่วนเดียวกันคูณ 2 แล้วแบ่งทีมละเสา</p>
+</div></section>
+
+<section class="band sec" style="background:var(--card)"><div class="wrap">
+<h2>สมัครและลงสนาม</h2>
+<div class="grid">
+<div class="cd" style="background:var(--bg)"><h3>สมัคร</h3><p>Leader / Officer เลือก 2 โหนด ก่อน 20:45 · สมาชิกกดเข้าร่วม 20:45–20:58 · ระบบจับ 2–4 กิลด์ต่อโหนด</p></div>
+<div class="cd" style="background:var(--bg)"><h3>จำนวนคน</h3><p>โหนดเล็กกิลด์ละ 5 (ขั้นต่ำ 3) · โหนดใหญ่ 10 (ขั้นต่ำ 6) · มาไม่ครบ ครั้งหน้าต่อท้ายคิว</p></div>
+<div class="cd" style="background:var(--bg)"><h3>ในสนาม</h3><p>ตายเกิดที่ฐาน 5–12 วิ · AUTO ปิด · ยาใช้ได้ · บัฟอาหารหยุดพักไว้</p></div>
+</div>
+
+<h2 style="margin-top:32px">รางวัลต่อคน (ทุกโหนดเท่ากัน)</h2>
+<div class="grid">
+<div class="cd win" style="background:var(--bg)"><h3>ชนะ</h3><p>25,000,000 Gold · หินขั้นลึก 8 · ยันต์กันลดขั้น 10 · Binder Star 6</p></div>
+<div class="cd" style="background:var(--bg)"><h3>ไม่ชนะ</h3><p>10,000,000 Gold · หินขั้นลึก 3 · ยันต์ 3 · Binder Star 2</p></div>
+<div class="cd" style="background:var(--bg)"><h3>กิลด์ที่ถือโหนด</h3><p>ได้บัฟทั้งกิลด์ ทุกแมพ ทุกแชนแนล · กิลด์หนึ่งถือได้โหนดเดียว</p></div>
+</div>
+
+<h2 style="margin-top:32px">โหนดและบัฟ</h2>
+<div>
+<span class="pill" style="background:var(--pur);color:var(--purI)">Wreckwake Coast · 10 คน · ดรอป +20% · วิญญาณ +10%</span>
+<span class="pill" style="background:var(--pur);color:var(--purI)">Tidemill Expanse · 10 คน · EXP +15% · ดรอป +10%</span>
+<span class="pill" style="background:var(--teal);color:var(--tealI)">Gullrock Rookery · 5 คน · EXP +10% · ดรอป +5%</span>
+<span class="pill" style="background:var(--teal);color:var(--tealI)">Moonpool Gardens · 5 คน · ดรอป +5% · วิญญาณ +30%</span>
+<span class="pill" style="background:var(--teal);color:var(--tealI)">Kelpgate Locks · 5 คน · Gathering EXP +30%</span>
+<span class="pill" style="background:var(--teal);color:var(--tealI)">Shellforge Basin · 5 คน · เก็บของไว −12%</span>
+</div>
+<p class="small">โหนดหลักเต็ม ระบบเปิดโหนดสำรองอีก 6 โหนด (คะแนนและบัฟเท่าโหนดเล็ก) · รวมคืนละ 48 กิลด์</p>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<h2>ทางไปวอปราสาท Saltcrown Keep</h2>
+<div class="grid">
+<div class="cd"><h3>1. คัดเลือก</h3><p>นับคะแนน 3 วันที่ดีที่สุดของสัปดาห์ · 4 อันดับแรกได้ไป · ต้องกดยืนยันก่อน 20:45</p></div>
+<div class="cd"><h3>2. พังประตู</h3><p>เสาร์ 21:00 · 40 นาที · กิลด์ละ 15 คน · นาทีที่ 10 เครื่องกระทุ้งโผล่ เข็นพังประตูได้ 60 แต้ม · นาทีที่ 20 ประตูพังเอง</p></div>
+<div class="cd win"><h3>3. ยึดบัลลังก์</h3><p>เสา 4 ต้น + บัลลังก์กลางได้แต้ม ×3 · ชนะ: EXP / ดรอป +25% ทั้งกิลด์ 7 วัน + ปีก Saltcrown Wings</p></div>
+</div>
+<p class="small">รางวัลวอปราสาทต่อคน: ชนะ 100,000,000 Gold · หินขั้นลึก 30 · ยันต์ 40 · Binder Star 20 | ไม่ชนะ 30,000,000 Gold · หินขั้นลึก 10 · ยันต์ 15 · Binder Star 8</p>
+<p class="small">ข้อมูลจากวิกิ Binder Town (แพตช์ 26 ธ.ค. 2569) · ผังสนามเป็นภาพจำลอง</p>
+</div></section>
+
+</body>
+</html>
