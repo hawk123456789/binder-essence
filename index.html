@@ -116,6 +116,16 @@ select{flex:1 1 150px;max-width:260px}
 #sets .full{font-weight:700;color:var(--acc)}
 #sets .mem{color:var(--mut)}
 #sets .scroll{overflow-x:auto;margin-top:14px}
+#sets .setcard{background:var(--card);border-radius:14px;padding:16px;margin-top:16px}
+#sets .setcard h3{font-size:20px;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+#sets .setcard h3 span{font-size:14px;color:var(--acc);font-family:Sarabun,sans-serif;font-weight:600}
+#sets .setcard p{margin:8px 0 0}
+#sets .setcard .fit{color:var(--mut);font-size:15px}
+#sets .setcard table{background:transparent;border-radius:0}
+#sets .setcard thead th{background:var(--sea2);color:var(--ink)}
+#sets .setcard th small{display:block;color:var(--mut);font-weight:400;font-size:13px}
+#sets .eff{min-width:260px}
+#sets h2.sub{font-size:24px;margin-top:32px}
 #sets ul{margin:14px 0 0;padding-left:1.2em}
 #sets li{margin:6px 0}
 </style>
@@ -141,6 +151,120 @@ select{flex:1 1 150px;max-width:260px}
 <li><b>ชิ้นละไม่เกิน 2 แถว</b> Affix ใหม่ · ไอเท็ม Lv 72+ และมี Affix 3 แถวขึ้นไป · Essence ติด 30% ต่อครั้ง</li>
 <li><b>เช็คกับเกมจริงแล้ว:</b> Packbound T5 ค่าเดิม 13.6% → ใส่สายนักล่าครบ 5 ขึ้นเป็น 27.2% (×2 ตรงตามตาราง)</li>
 </ul>
+<h2 class="sub">ค่าของ Affix ทุกตัว แยกตามสาย</h2>
+<p>ค่าทั้งหมดคือ Tier 12 (สูงสุด) · ช่อง "ปกติ" = ไม่มีโบนัสสาย · ถ้าของคุณ Tier ต่ำกว่า ค่าจะน้อยกว่านี้ แต่เพิ่มเป็น % เท่ากัน</p>
+<article class="setcard">
+<h3>สายเดินยิง <span>ครบ 5 = +160%</span></h3>
+<p class="what"><b>เพิ่มอะไร:</b> เน้นยืนห่าง เดินไปยิงไป ได้ดาเมจเพิ่มตอนเดินและตอนไม่มีศัตรูประชิด ยิงแถมลูก ได้โล่ตอนยิง และฟื้นเลือดเมื่อหลบได้</p>
+<p class="fit"><b>เหมาะกับ:</b> สายยิงไกล เช่น Markbow, Trapper</p>
+<div class="scroll"><table>
+<thead><tr><th>Affix · ใส่ที่</th><th>ผล (X = ค่าในช่องขวา)</th><th>ปกติ</th><th>2 แบบ</th><th>3 แบบ</th><th>4 แบบ</th><th>ครบ 5</th></tr></thead>
+<tbody>
+<tr><th scope="row">Roving<small>เครื่องประดับ, สร้อยคอ, หน้า</small></th><td class="eff">เดินครบ 0.5 วิ → สกิลดาเมจ +X% นาน 1 วิ (ทุก 2 วิ · Dash ไม่นับ)</td><td>45.5%</td><td>63.7%</td><td>81.9%</td><td>100.1%</td><td class=full>118.3%</td></tr>
+<tr><th scope="row">Aloof<small>เครื่องประดับ, สร้อยคอ</small></th><td class="eff">ไม่มีศัตรูประชิดตัว → ดาเมจ +X% (ซัมมอนด้วย)</td><td>13%</td><td>18.2%</td><td>23.4%</td><td>28.6%</td><td class=full>33.8%</td></tr>
+<tr><th scope="row">Willowy<small>รองเท้า, เข็มขัด, หน้า</small></th><td class="eff">ศัตรูตีคุณ MISS → ฟื้น HP X% (ทุก 6 วิ)</td><td>19.5%</td><td>27.3%</td><td>35.1%</td><td>42.9%</td><td class=full>50.7%</td></tr>
+<tr><th scope="row">Quivered<small>รองเท้า, เข็มขัด, มือรอง</small></th><td class="eff">ใช้สกิลยิง → ได้โล่ X% ของ HP สูงสุด นาน 3 วิ (ทุก 4 วิ)</td><td>10.4%</td><td>14.6%</td><td>18.7%</td><td>22.9%</td><td class=full>27%</td></tr>
+<tr><th scope="row">of Volleys<small>อาวุธ</small></th><td class="eff">สกิลยิงโดนเป้า → ยิงแถม 1 ลูก แรง X% (ทุก 0.5 วิ)</td><td>52%</td><td>72.8%</td><td>93.6%</td><td>114.4%</td><td class=full>135.2%</td></tr>
+</tbody></table></div>
+</article>
+<article class="setcard">
+<h3>สายซัพพอร์ต <span>ครบ 5 = +120%</span></h3>
+<p class="what"><b>เพิ่มอะไร:</b> เน้นฮีล บัพ และ MP: ฮีลตัวเองตอนใช้สกิลใหญ่ ได้รับฮีลแรงขึ้น ดาเมจขึ้นหลังบัพ และเอา MP ไปเพิ่ม HP หรือ MATK</p>
+<p class="fit"><b>เหมาะกับ:</b> สายฮีลและเวท เช่น Dawn, Inquisitor, Scribe</p>
+<div class="scroll"><table>
+<thead><tr><th>Affix · ใส่ที่</th><th>ผล (X = ค่าในช่องขวา)</th><th>ปกติ</th><th>2 แบบ</th><th>3 แบบ</th><th>4 แบบ</th><th>ครบ 5</th></tr></thead>
+<tbody>
+<tr><th scope="row">of Heralds<small>สร้อยคอ, ปาก, หน้า</small></th><td class="eff">ใช้สกิลบัพ ฮีล หรือโล่ → ดาเมจ +X% นาน 3 วิ (ซัมมอนด้วย)</td><td>11.2%</td><td>14.6%</td><td>17.9%</td><td>21.3%</td><td class=full>24.6%</td></tr>
+<tr><th scope="row">of Relief<small>เกราะ, รองเท้า, หมวก, หน้า</small></th><td class="eff">ใช้สกิลคูลดาวน์ 12 วิขึ้นไป → ฮีล X% ของ HP สูงสุด (ทุก 4 วิ)</td><td>7.8%</td><td>10.1%</td><td>12.5%</td><td>14.8%</td><td class=full>17.2%</td></tr>
+<tr><th scope="row">Nourished<small>เกราะ, เข็มขัด, หมวก</small></th><td class="eff">ได้รับฮีลแรงขึ้น X% (ดูดเลือดกับยาด้วย)</td><td>39%</td><td>50.7%</td><td>62.4%</td><td>74.1%</td><td class=full>85.8%</td></tr>
+<tr><th scope="row">of the Cistern<small>เครื่องประดับ, สร้อยคอ, ปาก</small></th><td class="eff">เอา X% ของ MP สูงสุด มาบวก MATK</td><td>4.8%</td><td>6.24%</td><td>7.68%</td><td>9.12%</td><td class=full>10.6%</td></tr>
+<tr><th scope="row">of Deep Waters<small>เกราะ, เข็มขัด, หมวก</small></th><td class="eff">เอา X% ของ MP สูงสุด มาบวก HP สูงสุด</td><td>11.1%</td><td>14.4%</td><td>17.8%</td><td>21.1%</td><td class=full>24.4%</td></tr>
+</tbody></table></div>
+</article>
+<article class="setcard">
+<h3>สายนักล่า <span>ครบ 5 = +100%</span></h3>
+<p class="what"><b>เพิ่มอะไร:</b> เน้นตีเป้าที่มีเงื่อนไข: ศัตรูที่กำลังวิ่ง โดนยั่วยุ ตีเป้าเดียวกับซัมมอน หรือมอนธรรมดา และเอา HP สูงสุดไปเพิ่ม ATK/MATK</p>
+<p class="fit"><b>เหมาะกับ:</b> สายซัมมอน ยั่วยุ หรือเลือดเยอะ เช่น Herd, Reaper (Dusk ใช้ Hearty ได้ดี)</p>
+<div class="scroll"><table>
+<thead><tr><th>Affix · ใส่ที่</th><th>ผล (X = ค่าในช่องขวา)</th><th>ปกติ</th><th>2 แบบ</th><th>3 แบบ</th><th>4 แบบ</th><th>ครบ 5</th></tr></thead>
+<tbody>
+<tr><th scope="row">Hearty<small>เครื่องประดับ, สร้อยคอ, ปาก</small></th><td class="eff">เอา X% ของ HP สูงสุด มาบวก ATK และ MATK</td><td>2.08%</td><td>2.6%</td><td>3.12%</td><td>3.64%</td><td class=full>4.16%</td></tr>
+<tr><th scope="row">Pursuing<small>อาวุธ, หน้า</small></th><td class="eff">ตีศัตรูที่กำลังวิ่ง → ดาเมจ +X% (ซัมมอนด้วย)</td><td>14%</td><td>17.5%</td><td>21%</td><td>24.5%</td><td class=full>28%</td></tr>
+<tr><th scope="row">Baiting<small>เครื่องประดับ</small></th><td class="eff">ตีศัตรูที่โดนคุณยั่วยุ → ดาเมจ +X% (ซัมมอนด้วย)</td><td>15%</td><td>18.8%</td><td>22.5%</td><td>26.2%</td><td class=full>30%</td></tr>
+<tr><th scope="row">Packbound<small>สร้อยคอ, ปาก</small></th><td class="eff">ตีเป้าเดียวกับซัมมอนของคุณ → ดาเมจ +X%</td><td>26%</td><td>32.5%</td><td>39%</td><td>45.5%</td><td class=full>52%</td></tr>
+<tr><th scope="row">Winnowing<small>อาวุธ, ปาก</small></th><td class="eff">ตีมอนธรรมดา → ดาเมจ +X% (ไม่รวม Elite กับบอส · ใช้กับผู้เล่นไม่ได้)</td><td>15.6%</td><td>19.5%</td><td>23.4%</td><td>27.3%</td><td class=full>31.2%</td></tr>
+</tbody></table></div>
+</article>
+<article class="setcard">
+<h3>สายโล่ <span>ครบ 5 = +88%</span></h3>
+<p class="what"><b>เพิ่มอะไร:</b> เน้นโล่: ได้โล่เองตอนไม่โดนตีหรือตอนติดคริ โล่หนาขึ้น ดาเมจขึ้นตอนมีโล่ และเอา DEF ไปเพิ่ม ATK/MATK</p>
+<p class="fit"><b>เหมาะกับ:</b> สายแทงก์ เช่น Aegis, Cleaver</p>
+<div class="scroll"><table>
+<thead><tr><th>Affix · ใส่ที่</th><th>ผล (X = ค่าในช่องขวา)</th><th>ปกติ</th><th>2 แบบ</th><th>3 แบบ</th><th>4 แบบ</th><th>ครบ 5</th></tr></thead>
+<tbody>
+<tr><th scope="row">Shieldborne<small>เครื่องประดับ, สร้อยคอ, หน้า</small></th><td class="eff">ตอนมีโล่ → ดาเมจ +X% (ซัมมอนด้วย)</td><td>9.8%</td><td>12%</td><td>14.1%</td><td>16.3%</td><td class=full>18.4%</td></tr>
+<tr><th scope="row">Layered<small>เกราะ, รองเท้า, มือรอง</small></th><td class="eff">ได้รับโล่หนาขึ้น X%</td><td>52%</td><td>63.4%</td><td>74.9%</td><td>86.3%</td><td class=full>97.8%</td></tr>
+<tr><th scope="row">Shimmering<small>เกราะ, รองเท้า, เข็มขัด, มือรอง, หมวก</small></th><td class="eff">ไม่โดนตี 6 วิ → ได้โล่ X% ของ HP สูงสุด</td><td>10.4%</td><td>12.7%</td><td>15%</td><td>17.3%</td><td class=full>19.6%</td></tr>
+<tr><th scope="row">Glinting<small>มือรอง, หมวก, หน้า</small></th><td class="eff">ติดคริ → ได้โล่ X% ของ HP สูงสุด นาน 5 วิ (สะสมได้ 10 ชั้น)</td><td>0.78%</td><td>0.95%</td><td>1.12%</td><td>1.29%</td><td class=full>1.47%</td></tr>
+<tr><th scope="row">Ironhewn<small>เครื่องประดับ, สร้อยคอ</small></th><td class="eff">เอา X% ของ DEF มาบวก ATK และ MATK</td><td>17.6%</td><td>21.5%</td><td>25.3%</td><td>29.2%</td><td class=full>33.1%</td></tr>
+</tbody></table></div>
+</article>
+<article class="setcard">
+<h3>สายสตัน <span>ครบ 5 = +60%</span></h3>
+<p class="what"><b>เพิ่มอะไร:</b> เน้นสตัน ตรึง และแช่แข็ง: ระเบิดใส่ศัตรูที่ติดสตัน ศัตรูที่ติดสตันตีคุณเบาลง ได้โล่ตอนโดนสตัน และสกิลเป้าเดียวหรือคูลดาวน์ยาวแรงขึ้น</p>
+<p class="fit"><b>เหมาะกับ:</b> สายที่มีสตันเยอะ เช่น Spellbreaker, Duelist</p>
+<div class="scroll"><table>
+<thead><tr><th>Affix · ใส่ที่</th><th>ผล (X = ค่าในช่องขวา)</th><th>ปกติ</th><th>2 แบบ</th><th>3 แบบ</th><th>4 แบบ</th><th>ครบ 5</th></tr></thead>
+<tbody>
+<tr><th scope="row">of Tremors<small>อาวุธ, เครื่องประดับ, สร้อยคอ</small></th><td class="eff">สตัน ตรึง หรือแช่แข็งศัตรู → ระเบิดรอบเป้า แรง X% ของฮิตนั้น (ทุก 3 วิ)</td><td>98%</td><td>112.7%</td><td>127.4%</td><td>142.1%</td><td class=full>156.8%</td></tr>
+<tr><th scope="row">of Dominance<small>รองเท้า, เข็มขัด, หมวก, มือรอง</small></th><td class="eff">ศัตรูติดสตัน ตรึง หรือแช่แข็ง → ตีคุณเบาลง X%</td><td>32.5%</td><td>37.4%</td><td>42.2%</td><td>47.1%</td><td class=full>52%</td></tr>
+<tr><th scope="row">Concentrated<small>เครื่องประดับ, ปาก</small></th><td class="eff">สกิลโดนศัตรูแค่ตัวเดียว → ดาเมจ +X%</td><td>20.8%</td><td>23.9%</td><td>27%</td><td>30.2%</td><td class=full>33.3%</td></tr>
+<tr><th scope="row">Patient<small>ปาก</small></th><td class="eff">สกิลคูลดาวน์ 12 วิขึ้นไป → ดาเมจ +X%</td><td>18.2%</td><td>20.9%</td><td>23.7%</td><td>26.4%</td><td class=full>29.1%</td></tr>
+<tr><th scope="row">of Unbending Will<small>เกราะ, รองเท้า, เข็มขัด, หมวก</small></th><td class="eff">โดนสตัน ตรึง หรือกลัว → ได้โล่ X% ของ HP สูงสุด นาน 4 วิ (ทุก 10 วิ)</td><td>32.5%</td><td>37.4%</td><td>42.2%</td><td>47.1%</td><td class=full>52%</td></tr>
+</tbody></table></div>
+</article>
+<article class="setcard">
+<h3>สายตีถี่ <span>ครบ 5 = +60%</span></h3>
+<p class="what"><b>เพิ่มอะไร:</b> เน้นตีรัว ๆ: ลดเกราะเป้า สกิลหลายฮิตแรงขึ้น และเอา ASPD, HIT, CRIT ไปแปลงเป็นพลังโจมตีหรือดาเมจคริ</p>
+<p class="fit"><b>เหมาะกับ:</b> สายตีเร็วและคริ เช่น Dusk, Venomblade, Duelist</p>
+<div class="scroll"><table>
+<thead><tr><th>Affix · ใส่ที่</th><th>ผล (X = ค่าในช่องขวา)</th><th>ปกติ</th><th>2 แบบ</th><th>3 แบบ</th><th>4 แบบ</th><th>ครบ 5</th></tr></thead>
+<tbody>
+<tr><th scope="row">Sundering<small>อาวุธ, เครื่องประดับ, สร้อยคอ</small></th><td class="eff">ตีโดน → ลดเกราะเป้า X% นาน 5 วิ (ซ้อนได้ 5 ชั้น)</td><td>5.2%</td><td>5.98%</td><td>6.76%</td><td>7.54%</td><td class=full>8.32%</td></tr>
+<tr><th scope="row">Hammering<small>อาวุธ, เครื่องประดับ</small></th><td class="eff">สกิลหลายฮิต → ฮิตที่ 3 ขึ้นไปใส่เป้าเดิมใน 1 วิ ดาเมจ +X%</td><td>32.5%</td><td>37.4%</td><td>42.2%</td><td>47.1%</td><td class=full>52%</td></tr>
+<tr><th scope="row">Brisk<small>เครื่องประดับ, ปาก, หน้า</small></th><td class="eff">เอา X% ของ ASPD มาบวก ATK และ MATK</td><td>28.6%</td><td>32.9%</td><td>37.2%</td><td>41.5%</td><td class=full>45.8%</td></tr>
+<tr><th scope="row">Exacting<small>อาวุธ, ปาก, หน้า</small></th><td class="eff">มี HIT ทุก 100 → Crit Damage +X%</td><td>7.8%</td><td>8.97%</td><td>10.1%</td><td>11.3%</td><td class=full>12.5%</td></tr>
+<tr><th scope="row">Auguring<small>เครื่องประดับ, สร้อยคอ, ปาก</small></th><td class="eff">เอา X% ของ CRIT มาบวก Spell Amp</td><td>85.8%</td><td>98.7%</td><td>111.5%</td><td>124.4%</td><td class=full>137.3%</td></tr>
+</tbody></table></div>
+</article>
+<article class="setcard">
+<h3>สายวงสกิล <span>ครบ 5 = +32%</span></h3>
+<p class="what"><b>เพิ่มอะไร:</b> เน้นสกิลวงกว้าง: วงใหญ่ขึ้น ตีหลายตัวแรงขึ้น ศัตรูในวงโดนแรงขึ้นและโดนระเบิดซ้ำ และยืนในวงแล้วฟื้นเลือด</p>
+<p class="fit"><b>เหมาะกับ:</b> สายฟาร์มหลายตัว เช่น Scribe, Stormcaller, Trapper</p>
+<div class="scroll"><table>
+<thead><tr><th>Affix · ใส่ที่</th><th>ผล (X = ค่าในช่องขวา)</th><th>ปกติ</th><th>2 แบบ</th><th>3 แบบ</th><th>4 แบบ</th><th>ครบ 5</th></tr></thead>
+<tbody>
+<tr><th scope="row">Vast<small>อาวุธ, สร้อยคอ</small></th><td class="eff">วงสกิลกว้างขึ้น X%</td><td>19.5%</td><td>21.1%</td><td>22.6%</td><td>24.2%</td><td class=full>25.7%</td></tr>
+<tr><th scope="row">Sprawling<small>อาวุธ, สร้อยคอ</small></th><td class="eff">สกิลโดนศัตรู 3 ตัวขึ้นไป → ดาเมจ +X%</td><td>22.1%</td><td>23.9%</td><td>25.6%</td><td>27.4%</td><td class=full>29.2%</td></tr>
+<tr><th scope="row">Territorial<small>เครื่องประดับ, สร้อยคอ</small></th><td class="eff">ตีศัตรูที่อยู่ในวงสกิลของคุณ → ดาเมจ +X% (ซัมมอนด้วย)</td><td>20.8%</td><td>22.5%</td><td>24.1%</td><td>25.8%</td><td class=full>27.5%</td></tr>
+<tr><th scope="row">of Eruption<small>อาวุธ, สร้อยคอ, ปาก</small></th><td class="eff">วงสกิลหมดเวลา → ศัตรูในวงโดนระเบิดซ้ำ X% ของดาเมจจากวงนั้น (ทุก 1 วิ)</td><td>47%</td><td>50.8%</td><td>54.5%</td><td>58.3%</td><td class=full>62%</td></tr>
+<tr><th scope="row">of Sacred Ground<small>เกราะ, รองเท้า, หมวก</small></th><td class="eff">ยืนในวงสกิลของคุณ → ฟื้น HP X% ทุก 1 วิ</td><td>3.12%</td><td>3.37%</td><td>3.62%</td><td>3.87%</td><td class=full>4.12%</td></tr>
+</tbody></table></div>
+</article>
+<article class="setcard">
+<h3>สายเลือดไหล <span>ครบ 5 = +32%</span></h3>
+<p class="what"><b>เพิ่มอะไร:</b> เน้นเลือดไหล พิษ และไฟ: ดาเมจต่อเนื่องแรงขึ้น ติดคริได้ ระเบิดเมื่อโดนครบ 5 ที ดูดเลือดตอน HP ต่ำ และเอา FLEE ไปเพิ่ม CRIT</p>
+<p class="fit"><b>เหมาะกับ:</b> สายพิษและไฟ เช่น Venomblade</p>
+<div class="scroll"><table>
+<thead><tr><th>Affix · ใส่ที่</th><th>ผล (X = ค่าในช่องขวา)</th><th>ปกติ</th><th>2 แบบ</th><th>3 แบบ</th><th>4 แบบ</th><th>ครบ 5</th></tr></thead>
+<tbody>
+<tr><th scope="row">Festering<small>อาวุธ, ปาก</small></th><td class="eff">ดาเมจเลือดไหล พิษ และไฟ +X%</td><td>26%</td><td>28.1%</td><td>30.2%</td><td>32.2%</td><td class=full>34.3%</td></tr>
+<tr><th scope="row">Virulent<small>อาวุธ, เครื่องประดับ, หน้า</small></th><td class="eff">เลือดไหล พิษ และไฟ ติดคริได้ (โอกาส X% ของ CRIT)</td><td>42.9%</td><td>46.3%</td><td>49.8%</td><td>53.2%</td><td class=full>56.6%</td></tr>
+<tr><th scope="row">of Combustion<small>อาวุธ, เครื่องประดับ, หน้า</small></th><td class="eff">เลือดไหล พิษ หรือไฟ ทำดาเมจครบ 5 ที → ระเบิดรอบเป้า แรง X% ของดาเมจ 5 ทีนั้น (ทุก 1 วิ)</td><td>41%</td><td>44.3%</td><td>47.6%</td><td>50.8%</td><td class=full>54.1%</td></tr>
+<tr><th scope="row">of Hunger<small>เกราะ, เข็มขัด, มือรอง, หน้า</small></th><td class="eff">HP ต่ำกว่า 80% → ตีแล้วดูดเลือด X% ของดาเมจ</td><td>15.6%</td><td>16.8%</td><td>18.1%</td><td>19.3%</td><td class=full>20.6%</td></tr>
+<tr><th scope="row">Lithe<small>เครื่องประดับ, หน้า</small></th><td class="eff">มี FLEE ทุก 100 → CRIT +X%</td><td>3.6%</td><td>3.89%</td><td>4.18%</td><td>4.46%</td><td class=full>4.75%</td></tr>
+</tbody></table></div>
+</article>
 <p style="color:var(--mut);font-size:14px">ข้อมูลจาก wiki.bindertowngame.com/systems/affix · อัปเดต 30 ธ.ค.</p>
 </div></section>
 
