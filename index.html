@@ -32,7 +32,7 @@ button,select,input{font:inherit;font-size:16px}
 .facts b{color:#ffc9bb}
 </style>
 <header id="top" class="band"><div class="wrap">
-<nav style="display:flex;gap:14px;font-size:15px;margin-bottom:14px"><a href="./" style="color:#bfe0de"><b>Essence Affix</b></a><a href="./nodewar.html" style="color:#bfe0de">Node War</a></nav>
+<nav style="display:flex;gap:14px;font-size:15px;margin-bottom:14px"><a href="./" style="color:#bfe0de"><b>Essence Affix</b></a><a href="#sets" style="color:#bfe0de">โบนัสเซ็ต</a><a href="./nodewar.html" style="color:#bfe0de">Node War</a></nav>
 <h1>Essence Affix ใหม่ 40 แบบ</h1>
 <p>เลือกอาชีพของคุณ แล้วดูว่า Affix ไหนควรเล็ง ใส่ช่องไหน และไปฟาร์มที่แมพไหน</p>
 <div class="facts">
@@ -106,6 +106,42 @@ select{flex:1 1 150px;max-width:260px}
 <div id="list"></div>
 <p class="note">ค่า % ดึงมาจากเว็บ penguinzgear.com/essence (น่าจะเป็นค่าที่ขั้นสูงสุด) ใช้เทียบได้แค่ Affix ผลเดียวกัน คนละผลเทียบกันไม่ได้ เช่น 98% ของ Tremors คือดาเมจระเบิด ส่วน 2.08% ของ Hearty คือ % ของ HP · คำแนะนำอาชีพเป็นความเห็นจากกลไกของแต่ละสาย ยังไม่ได้เทสในเกม</p>
 </div></main>
+
+<style>
+#sets table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:15px}
+#sets th,#sets td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+#sets thead th{background:var(--sea);color:#eaf7f6;font-family:Prompt,sans-serif;font-weight:500}
+#sets td:nth-child(n+3){white-space:nowrap;font-variant-numeric:tabular-nums}
+#sets .full{font-weight:700;color:var(--acc)}
+#sets .mem{color:var(--mut)}
+#sets .scroll{overflow-x:auto;margin-top:14px}
+#sets ul{margin:14px 0 0;padding-left:1.2em}
+#sets li{margin:6px 0}
+</style>
+<section id="sets" class="band"><div class="wrap">
+<h2>ใส่ครบเซ็ตได้อะไรเพิ่ม</h2>
+<p>ใส่ Affix สายเดียวกัน<b>คนละชื่อ</b> → ค่าของ Affix ทุกตัวในสายนั้นแรงขึ้น · ตัวเลขคือ % ที่ค่าของ Affix เพิ่ม (ไม่ใช่ดาเมจตรง ๆ)</p>
+<div class="scroll"><table>
+<thead><tr><th>สาย</th><th>Affix ในสาย</th><th>2 แบบ</th><th>3 แบบ</th><th>4 แบบ</th><th>ครบ 5</th><th>ตัวอย่าง T12 ตอนครบ</th></tr></thead>
+<tbody>
+<tr><th scope="row">สายเดินยิง</th><td class="mem">Roving · Aloof · Willowy · Quivered · of Volleys</td><td>+40%</td><td>+80%</td><td>+120%</td><td class="full">+160%</td><td class="ex">Roving 45.5% → 118.3%</td></tr>
+<tr><th scope="row">สายซัพพอร์ต</th><td class="mem">of Heralds · of Relief · Nourished · of the Cistern · of Deep Waters</td><td>+30%</td><td>+60%</td><td>+90%</td><td class="full">+120%</td><td class="ex">Heralds 11.2% → 24.6%</td></tr>
+<tr><th scope="row">สายนักล่า</th><td class="mem">Packbound · Winnowing · Pursuing · Baiting · Hearty</td><td>+25%</td><td>+50%</td><td>+75%</td><td class="full">+100%</td><td class="ex">Packbound 26% → 52%</td></tr>
+<tr><th scope="row">สายโล่</th><td class="mem">Shieldborne · Layered · Shimmering · Glinting · Ironhewn</td><td>+22%</td><td>+44%</td><td>+66%</td><td class="full">+88%</td><td class="ex">Shieldborne 9.8% → 18.4%</td></tr>
+<tr><th scope="row">สายสตัน</th><td class="mem">of Tremors · of Dominance · Concentrated · Patient · of Unbending Will</td><td>+15%</td><td>+30%</td><td>+45%</td><td class="full">+60%</td><td class="ex">Concentrated 20.8% → 33.3%</td></tr>
+<tr><th scope="row">สายตีถี่</th><td class="mem">Sundering · Hammering · Brisk · Exacting · Auguring</td><td>+15%</td><td>+30%</td><td>+45%</td><td class="full">+60%</td><td class="ex">Hammering 32.5% → 52%</td></tr>
+<tr><th scope="row">สายวงสกิล</th><td class="mem">Vast · Sprawling · Territorial · of Eruption · of Sacred Ground</td><td>+8%</td><td>+16%</td><td>+24%</td><td class="full">+32%</td><td class="ex">Sprawling 22.1% → 29.2%</td></tr>
+<tr><th scope="row">สายเลือดไหล</th><td class="mem">Festering · Virulent · of Combustion · of Hunger · Lithe</td><td>+8%</td><td>+16%</td><td>+24%</td><td class="full">+32%</td><td class="ex">Festering 26% → 34.3%</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>วิธีอ่าน:</b> Affix ที่ให้ 20% อยู่ในสายที่ได้ +40% → กลายเป็น 28% (20 × 1.4)</li>
+<li><b>ได้ทีละสาย:</b> เกมใช้สายที่คุณใส่หลายแบบที่สุดสายเดียว</li>
+<li><b>นับเฉพาะคนละชื่อ:</b> ชื่อซ้ำไม่เพิ่มจำนวนแบบ · ชื่อซ้ำหลายชิ้นได้ค่า ชิ้นแรงสุด 100% · ชิ้นที่ 2 50% · ชิ้นที่ 3 25% · ชิ้นที่ 4 ขึ้นไปไม่เพิ่ม</li>
+<li><b>ชิ้นละไม่เกิน 2 แถว</b> Affix ใหม่ · ไอเท็ม Lv 72+ และมี Affix 3 แถวขึ้นไป · Essence ติด 30% ต่อครั้ง</li>
+<li><b>เช็คกับเกมจริงแล้ว:</b> Packbound T5 ค่าเดิม 13.6% → ใส่สายนักล่าครบ 5 ขึ้นเป็น 27.2% (×2 ตรงตามตาราง)</li>
+</ul>
+<p style="color:var(--mut);font-size:14px">ข้อมูลจาก wiki.bindertowngame.com/systems/affix · อัปเดต 30 ธ.ค.</p>
+</div></section>
 
 <style>
 #best{background:var(--sea2)}
