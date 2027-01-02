@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ตัวจัด Essence · Binder Town</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6fbfb,#0a1a1d);--card:light-dark(#fff,#10272b);--ink:light-dark(#0d2226,#e6f3f3);--mut:light-dark(#4d6a6e,#9bb7ba);--sea:#0e4a52;--sea2:light-dark(#dff1f1,#163a40);--acc:#ff6b4a;--ok:light-dark(#137a4b,#5fd39a);--warn:light-dark(#a35a00,#ffb454);--line:light-dark(#d4e6e7,#24464b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Prompt,Sarabun,sans-serif;line-height:1.15;margin:0}
+.band{padding:clamp(20px,4vw,40px) max(4vw,14px)}
+.wrap{max-width:1320px;margin:0 auto}
+button,select,input{font:inherit;font-size:15px;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#top{background:var(--sea);color:#eaf7f6}
+#top nav{display:flex;flex-wrap:wrap;gap:14px;font-size:15px;margin-bottom:14px}
+#top nav a{color:#bfe0de}
+#top h1{font-size:clamp(28px,4.5vw,44px)}
+#top p{margin:.5em 0 0;color:#bfe0de;max-width:75ch}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:22px;align-items:start}
+@media (max-width:980px){.layout{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h2{font-size:20px;margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.stats label{display:flex;flex-direction:column;font-size:14px;color:var(--mut)}
+.stats input{margin-top:3px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.hint{font-size:13px;color:var(--mut);margin:8px 0 0}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 10px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;cursor:pointer}
+.btn:hover{border-color:var(--acc)}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.toolbar input{padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);flex:1 1 200px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.slot{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.slot h3{font-size:17px;display:flex;justify-content:space-between;align-items:baseline}
+.slot h3 small{font-family:Sarabun,sans-serif;font-weight:400;font-size:13px;color:var(--mut)}
+.row{display:grid;grid-template-columns:1fr 74px 30px;gap:6px;margin-top:8px;align-items:center}
+.row select,.row input{padding:6px 7px;border:1px solid var(--line);border-radius:8px;background:var(--bg);width:100%}
+.row input{text-align:right;font-variant-numeric:tabular-nums}
+.row button{border:0;background:transparent;cursor:pointer;color:var(--mut);font-size:18px;line-height:1;padding:4px}
+.row button:hover{color:var(--acc)}
+.row .eff{grid-column:1/-1;font-size:13px;color:var(--mut);margin-top:-2px}
+.side{position:sticky;top:12px;display:flex;flex-direction:column;gap:14px}
+.active{border-radius:12px;padding:12px 14px;background:var(--sea);color:#eaf7f6}
+.active b{font-family:Prompt,sans-serif;font-size:22px}
+.active p{margin:4px 0 0;font-size:14px;color:#bfe0de}
+.bars{display:grid;gap:6px;margin-top:10px}
+.bar{display:grid;grid-template-columns:84px 1fr 96px;gap:8px;align-items:center;font-size:14px}
+.bar i{display:block;height:8px;border-radius:99px;background:var(--sea2);overflow:hidden}
+.bar i span{display:block;height:100%;background:var(--mut)}
+.bar.on i span{background:var(--acc)}
+.bar.on{font-weight:600}
+.bar em{font-style:normal;white-space:nowrap;text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+.totals{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.totals div{background:var(--sea2);border-radius:10px;padding:8px 10px}
+.totals small{display:block;color:var(--mut);font-size:13px}
+.totals b{font-family:Prompt,sans-serif;font-size:20px;font-variant-numeric:tabular-nums}
+.list{display:grid;gap:8px}
+.item{border-left:3px solid var(--line);padding:2px 0 2px 10px}
+.item.boost{border-color:var(--acc)}
+.item .h{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.item .h span{font-variant-numeric:tabular-nums;white-space:nowrap}
+.item p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.warn{font-size:14px;color:var(--warn);margin:6px 0 0}
+.empty{color:var(--mut);font-size:14px}
+#modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:20px;z-index:10;flex-direction:column;gap:10px}
+#modal.on{display:flex}
+#modal img{max-width:100%;max-height:80vh;border-radius:10px}
+#modal p{color:#eaf7f6;margin:0;text-align:center}
+#shot{position:fixed;left:-12000px;top:0;width:1100px;background:#0a1a1d;color:#e6f3f3;padding:30px;font:16px/1.5 Sarabun,sans-serif}
+#shot h1{font-size:32px}
+#shot .sub{color:#9bb7ba;margin:4px 0 18px}
+#shot .g{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
+#shot .box{background:#10272b;border:1px solid #24464b;border-radius:12px;padding:14px}
+#shot h2{font-size:18px;margin-bottom:8px;color:#ffc9bb}
+#shot table{width:100%;border-collapse:collapse;font-size:14px}
+#shot td{padding:5px 6px;border-bottom:1px solid #24464b;vertical-align:top}
+#shot td:first-child{color:#9bb7ba;white-space:nowrap;width:90px}
+#shot .act{background:#0e4a52;border-radius:10px;padding:10px 12px;margin-bottom:12px}
+#shot .act b{font-size:22px;font-family:Prompt,sans-serif}
+#shot .t{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+#shot .t div{background:#163a40;border-radius:8px;padding:6px 9px}
+#shot .t small{display:block;color:#9bb7ba;font-size:12px}
+#shot .t b{font-size:18px}
+#shot .it{margin:0 0 7px;font-size:14px}
+#shot .it b{color:#fff}
+#shot .it.up b{color:#ff9a80}
+#shot .foot{margin-top:16px;color:#9bb7ba;font-size:13px}
+</style>
+</head>
+<body>
+<header id="top" class="band"><div class="wrap">
+<nav><a href="./">Essence Affix</a><a href="./#sets">โบนัสเซ็ต</a><a href="./planner.html"><b>ตัวจัด Essence</b></a><a href="./nodewar.html">Node War</a></nav>
+<h1>ตัวจัด Essence</h1>
+<p>เลือก Affix ใหม่ใส่ในแต่ละชิ้นของชุด (ชิ้นละไม่เกิน 2 แถว) · ช่องเลือกจะแสดงเฉพาะตัวที่ใส่ชิ้นนั้นได้ · ผลรวมด้านขวาคำนวณใหม่ทันทีทุกครั้งที่ใส่หรือถอด · กดบันทึกเพื่อเซฟเป็นภาพ</p>
+</div></header>
+
+<main class="band"><div class="wrap layout">
+<section>
+<div class="panel">
+<h2>ค่าตัวละคร</h2>
+<div class="stats" id="stats"></div>
+<p class="hint">ใส่ค่าจากหน้าสเตตัสในเกม ใช้คิด Affix ที่แปลงค่า เช่น Hearty (HP → ATK), Cistern (MP → MATK), Ironhewn (DEF → ATK) · เว้นว่างได้ถ้าไม่ใช้</p>
+</div>
+<div class="toolbar">
+<input id="bname" placeholder="ตั้งชื่อบิ้ว เช่น Dusk PvP" maxlength="40">
+<button class="btn primary" id="save">บันทึกเป็นภาพ</button>
+<button class="btn" id="clear">ล้างทั้งหมด</button>
+</div>
+<div class="slots" id="slots"></div>
+<p class="hint">ค่าเริ่มต้นเป็น Tier 12 (สูงสุด) · ถ้าของคุณ Tier ต่ำกว่า แก้ตัวเลขในช่องให้ตรงกับในเกม (ค่าก่อนโบนัสสาย)</p>
+</section>
+
+<aside class="side">
+<div class="panel">
+<h2>สายที่ทำงาน</h2>
+<div id="active"></div>
+<div class="bars" id="bars"></div>
+</div>
+<div class="panel">
+<h2>ค่าที่ได้จากการแปลง</h2>
+<div class="totals" id="totals"></div>
+</div>
+<div class="panel">
+<h2>ผลทั้งหมด</h2>
+<div class="list" id="list"><p class="empty">ยังไม่ได้ใส่ Affix</p></div>
+</div>
+</aside>
+</div></main>
+
+<div id="shot" aria-hidden="true"></div>
+<div id="modal" role="dialog" aria-label="ภาพบิ้ว"><img id="mimg" alt="ภาพสรุปบิ้ว"><p>คลิกขวา (คอม) หรือกดค้าง (มือถือ) ที่ภาพ แล้วเลือกบันทึกรูปภาพ</p><button class="btn primary" id="mclose">ปิด</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+const DATA=[{"set": "เดินยิง", "per": 40, "desc": "เน้นยืนห่าง เดินไปยิงไป ได้ดาเมจเพิ่มตอนเดินและตอนไม่มีศัตรูประชิด ยิงแถมลูก ได้โล่ตอนยิง และฟื้นเลือดเมื่อหลบได้", "fit": "สายยิงไกล เช่น Markbow, Trapper", "affs": [{"n": "Roving", "d": "เดินครบ 0.5 วิ → สกิลดาเมจ +{v}% นาน 1 วิ (ทุก 2 วิ · Dash ไม่นับ)", "v": 45.5, "slots": ["เครื่องประดับ", "สร้อยคอ", "หน้า"]}, {"n": "Aloof", "d": "ไม่มีศัตรูประชิดตัว → ดาเมจ +{v}% (ซัมมอนด้วย)", "v": 13, "slots": ["เครื่องประดับ", "สร้อยคอ"]}, {"n": "Willowy", "d": "ศัตรูตีคุณ MISS → ฟื้น HP {v}% (ทุก 6 วิ)", "v": 19.5, "slots": ["รองเท้า", "เข็มขัด", "หน้า"]}, {"n": "Quivered", "d": "ใช้สกิลยิง → ได้โล่ {v}% ของ HP สูงสุด นาน 3 วิ (ทุก 4 วิ)", "v": 10.4, "slots": ["รองเท้า", "เข็มขัด", "มือรอง"]}, {"n": "of Volleys", "d": "สกิลยิงโดนเป้า → ยิงแถม 1 ลูก แรง {v}% (ทุก 0.5 วิ)", "v": 52, "slots": ["อาวุธ"]}]}, {"set": "ซัพพอร์ต", "per": 30, "desc": "เน้นฮีล บัพ และ MP: ฮีลตัวเองตอนใช้สกิลใหญ่ ได้รับฮีลแรงขึ้น ดาเมจขึ้นหลังบัพ และเอา MP ไปเพิ่ม HP หรือ MATK", "fit": "สายฮีลและเวท เช่น Dawn, Inquisitor, Scribe", "affs": [{"n": "of Heralds", "d": "ใช้สกิลบัพ ฮีล หรือโล่ → ดาเมจ +{v}% นาน 3 วิ (ซัมมอนด้วย)", "v": 11.2, "slots": ["สร้อยคอ", "ปาก", "หน้า"]}, {"n": "of Relief", "d": "ใช้สกิลคูลดาวน์ 12 วิขึ้นไป → ฮีล {v}% ของ HP สูงสุด (ทุก 4 วิ)", "v": 7.8, "slots": ["เกราะ", "รองเท้า", "หมวก", "หน้า"]}, {"n": "Nourished", "d": "ได้รับฮีลแรงขึ้น {v}% (ดูดเลือดกับยาด้วย)", "v": 39, "slots": ["เกราะ", "เข็มขัด", "หมวก"]}, {"n": "of the Cistern", "d": "เอา {v}% ของ MP สูงสุด มาบวก MATK", "v": 4.8, "slots": ["เครื่องประดับ", "สร้อยคอ", "ปาก"]}, {"n": "of Deep Waters", "d": "เอา {v}% ของ MP สูงสุด มาบวก HP สูงสุด", "v": 11.1, "slots": ["เกราะ", "เข็มขัด", "หมวก"]}]}, {"set": "นักล่า", "per": 25, "desc": "เน้นตีเป้าที่มีเงื่อนไข: ศัตรูที่กำลังวิ่ง โดนยั่วยุ ตีเป้าเดียวกับซัมมอน หรือมอนธรรมดา และเอา HP สูงสุดไปเพิ่ม ATK/MATK", "fit": "สายซัมมอน ยั่วยุ หรือเลือดเยอะ เช่น Herd, Reaper (Dusk ใช้ Hearty ได้ดี)", "affs": [{"n": "Hearty", "d": "เอา {v}% ของ HP สูงสุด มาบวก ATK และ MATK", "v": 2.08, "slots": ["เครื่องประดับ", "สร้อยคอ", "ปาก"]}, {"n": "Pursuing", "d": "ตีศัตรูที่กำลังวิ่ง → ดาเมจ +{v}% (ซัมมอนด้วย)", "v": 14, "slots": ["อาวุธ", "หน้า"]}, {"n": "Baiting", "d": "ตีศัตรูที่โดนคุณยั่วยุ → ดาเมจ +{v}% (ซัมมอนด้วย)", "v": 15, "slots": ["เครื่องประดับ"]}, {"n": "Packbound", "d": "ตีเป้าเดียวกับซัมมอนของคุณ → ดาเมจ +{v}%", "v": 26, "slots": ["สร้อยคอ", "ปาก"]}, {"n": "Winnowing", "d": "ตีมอนธรรมดา → ดาเมจ +{v}% (ไม่รวม Elite กับบอส · ใช้กับผู้เล่นไม่ได้)", "v": 15.6, "slots": ["อาวุธ", "ปาก"]}]}, {"set": "โล่", "per": 22, "desc": "เน้นโล่: ได้โล่เองตอนไม่โดนตีหรือตอนติดคริ โล่หนาขึ้น ดาเมจขึ้นตอนมีโล่ และเอา DEF ไปเพิ่ม ATK/MATK", "fit": "สายแทงก์ เช่น Aegis, Cleaver", "affs": [{"n": "Shieldborne", "d": "ตอนมีโล่ → ดาเมจ +{v}% (ซัมมอนด้วย)", "v": 9.8, "slots": ["เครื่องประดับ", "สร้อยคอ", "หน้า"]}, {"n": "Layered", "d": "ได้รับโล่หนาขึ้น {v}%", "v": 52, "slots": ["เกราะ", "รองเท้า", "มือรอง"]}, {"n": "Shimmering", "d": "ไม่โดนตี 6 วิ → ได้โล่ {v}% ของ HP สูงสุด", "v": 10.4, "slots": ["เกราะ", "รองเท้า", "เข็มขัด", "มือรอง", "หมวก"]}, {"n": "Glinting", "d": "ติดคริ → ได้โล่ {v}% ของ HP สูงสุด นาน 5 วิ (สะสมได้ 10 ชั้น)", "v": 0.78, "slots": ["มือรอง", "หมวก", "หน้า"]}, {"n": "Ironhewn", "d": "เอา {v}% ของ DEF มาบวก ATK และ MATK", "v": 17.6, "slots": ["เครื่องประดับ", "สร้อยคอ"]}]}, {"set": "สตัน", "per": 15, "desc": "เน้นสตัน ตรึง และแช่แข็ง: ระเบิดใส่ศัตรูที่ติดสตัน ศัตรูที่ติดสตันตีคุณเบาลง ได้โล่ตอนโดนสตัน และสกิลเป้าเดียวหรือคูลดาวน์ยาวแรงขึ้น", "fit": "สายที่มีสตันเยอะ เช่น Spellbreaker, Duelist", "affs": [{"n": "of Tremors", "d": "สตัน ตรึง หรือแช่แข็งศัตรู → ระเบิดรอบเป้า แรง {v}% ของฮิตนั้น (ทุก 3 วิ)", "v": 98, "slots": ["อาวุธ", "เครื่องประดับ", "สร้อยคอ"]}, {"n": "of Dominance", "d": "ศัตรูติดสตัน ตรึง หรือแช่แข็ง → ตีคุณเบาลง {v}%", "v": 32.5, "slots": ["รองเท้า", "เข็มขัด", "หมวก", "มือรอง"]}, {"n": "Concentrated", "d": "สกิลโดนศัตรูแค่ตัวเดียว → ดาเมจ +{v}%", "v": 20.8, "slots": ["เครื่องประดับ", "ปาก"]}, {"n": "Patient", "d": "สกิลคูลดาวน์ 12 วิขึ้นไป → ดาเมจ +{v}%", "v": 18.2, "slots": ["ปาก"]}, {"n": "of Unbending Will", "d": "โดนสตัน ตรึง หรือกลัว → ได้โล่ {v}% ของ HP สูงสุด นาน 4 วิ (ทุก 10 วิ)", "v": 32.5, "slots": ["เกราะ", "รองเท้า", "เข็มขัด", "หมวก"]}]}, {"set": "ตีถี่", "per": 15, "desc": "เน้นตีรัว ๆ: ลดเกราะเป้า สกิลหลายฮิตแรงขึ้น และเอา ASPD, HIT, CRIT ไปแปลงเป็นพลังโจมตีหรือดาเมจคริ", "fit": "สายตีเร็วและคริ เช่น Dusk, Venomblade, Duelist", "affs": [{"n": "Sundering", "d": "ตีโดน → ลดเกราะเป้า {v}% นาน 5 วิ (ซ้อนได้ 5 ชั้น)", "v": 5.2, "slots": ["อาวุธ", "เครื่องประดับ", "สร้อยคอ"]}, {"n": "Hammering", "d": "สกิลหลายฮิต → ฮิตที่ 3 ขึ้นไปใส่เป้าเดิมใน 1 วิ ดาเมจ +{v}%", "v": 32.5, "slots": ["อาวุธ", "เครื่องประดับ"]}, {"n": "Brisk", "d": "เอา {v}% ของ ASPD มาบวก ATK และ MATK", "v": 28.6, "slots": ["เครื่องประดับ", "ปาก", "หน้า"]}, {"n": "Exacting", "d": "มี HIT ทุก 100 → Crit Damage +{v}%", "v": 7.8, "slots": ["อาวุธ", "ปาก", "หน้า"]}, {"n": "Auguring", "d": "เอา {v}% ของ CRIT มาบวก Spell Amp", "v": 85.8, "slots": ["เครื่องประดับ", "สร้อยคอ", "ปาก"]}]}, {"set": "วงสกิล", "per": 8, "desc": "เน้นสกิลวงกว้าง: วงใหญ่ขึ้น ตีหลายตัวแรงขึ้น ศัตรูในวงโดนแรงขึ้นและโดนระเบิดซ้ำ และยืนในวงแล้วฟื้นเลือด", "fit": "สายฟาร์มหลายตัว เช่น Scribe, Stormcaller, Trapper", "affs": [{"n": "Vast", "d": "วงสกิลกว้างขึ้น {v}%", "v": 19.5, "slots": ["อาวุธ", "สร้อยคอ"]}, {"n": "Sprawling", "d": "สกิลโดนศัตรู 3 ตัวขึ้นไป → ดาเมจ +{v}%", "v": 22.1, "slots": ["อาวุธ", "สร้อยคอ"]}, {"n": "Territorial", "d": "ตีศัตรูที่อยู่ในวงสกิลของคุณ → ดาเมจ +{v}% (ซัมมอนด้วย)", "v": 20.8, "slots": ["เครื่องประดับ", "สร้อยคอ"]}, {"n": "of Eruption", "d": "วงสกิลหมดเวลา → ศัตรูในวงโดนระเบิดซ้ำ {v}% ของดาเมจจากวงนั้น (ทุก 1 วิ)", "v": 47, "slots": ["อาวุธ", "สร้อยคอ", "ปาก"]}, {"n": "of Sacred Ground", "d": "ยืนในวงสกิลของคุณ → ฟื้น HP {v}% ทุก 1 วิ", "v": 3.12, "slots": ["เกราะ", "รองเท้า", "หมวก"]}]}, {"set": "เลือดไหล", "per": 8, "desc": "เน้นเลือดไหล พิษ และไฟ: ดาเมจต่อเนื่องแรงขึ้น ติดคริได้ ระเบิดเมื่อโดนครบ 5 ที ดูดเลือดตอน HP ต่ำ และเอา FLEE ไปเพิ่ม CRIT", "fit": "สายพิษและไฟ เช่น Venomblade", "affs": [{"n": "Festering", "d": "ดาเมจเลือดไหล พิษ และไฟ +{v}%", "v": 26, "slots": ["อาวุธ", "ปาก"]}, {"n": "Virulent", "d": "เลือดไหล พิษ และไฟ ติดคริได้ (โอกาส {v}% ของ CRIT)", "v": 42.9, "slots": ["อาวุธ", "เครื่องประดับ", "หน้า"]}, {"n": "of Combustion", "d": "เลือดไหล พิษ หรือไฟ ทำดาเมจครบ 5 ที → ระเบิดรอบเป้า แรง {v}% ของดาเมจ 5 ทีนั้น (ทุก 1 วิ)", "v": 41, "slots": ["อาวุธ", "เครื่องประดับ", "หน้า"]}, {"n": "of Hunger", "d": "HP ต่ำกว่า 80% → ตีแล้วดูดเลือด {v}% ของดาเมจ", "v": 15.6, "slots": ["เกราะ", "เข็มขัด", "มือรอง", "หน้า"]}, {"n": "Lithe", "d": "มี FLEE ทุก 100 → CRIT +{v}%", "v": 3.6, "slots": ["เครื่องประดับ", "หน้า"]}]}];
+const SLOTS=[['weapon','อาวุธ','อาวุธ'],['off','มือรอง','มือรอง'],['hat','หมวก','หมวก'],['face','หน้า','หน้า'],['mouth','ปาก','ปาก'],['neck','สร้อยคอ','สร้อยคอ'],['ring1','แหวน 1','เครื่องประดับ'],['ring2','แหวน 2','เครื่องประดับ'],['armor','เกราะ','เกราะ'],['belt','เข็มขัด','เข็มขัด'],['boots','รองเท้า','รองเท้า']];
+const STATS=[['hp','HP สูงสุด'],['mp','MP สูงสุด'],['def','DEF'],['crit','CRIT'],['hit','HIT'],['flee','FLEE'],['aspd','ASPD']];
+const AFF={};DATA.forEach(s=>s.affs.forEach(a=>AFF[a.n]={...a,set:s.set,per:s.per}));
+const STACK=[1,.5,.25,0];
+const fmt=x=>{const r=Math.abs(x)<10?Math.round(x*100)/100:Math.round(x*10)/10;return r.toLocaleString('en-US',{maximumFractionDigits:2})};
+const num=x=>Math.round(x).toLocaleString('en-US');
+let st={stats:{},eq:{},name:''};
+try{const s=JSON.parse(localStorage.getItem('bt-planner')||'null');if(s&&s.eq)st=s}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem('bt-planner',JSON.stringify(st))}catch(e){}};
+
+const $=s=>document.querySelector(s);
+$('#stats').innerHTML=STATS.map(([k,l])=>`<label>${l}<input type="number" min="0" inputmode="numeric" data-k="${k}" value="${st.stats[k]??''}"></label>`).join('');
+$('#stats').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;st.stats[k]=e.target.value===''?'':+e.target.value;update()});
+$('#bname').value=st.name||'';
+$('#bname').addEventListener('input',e=>{st.name=e.target.value;saveLocal()});
+
+function options(slotTh,cur,other){
+ let h='<option value="">— ว่าง —</option>';
+ DATA.forEach(s=>{
+  const a=s.affs.filter(a=>a.slots.includes(slotTh));
+  if(!a.length)return;
+  h+=`<optgroup label="สาย${s.set}">`+a.map(a=>`<option value="${a.n}"${a.n===cur?' selected':''}${a.n===other?' disabled':''}>${a.n} · ${a.n.startsWith('of ')?'Suffix':'Prefix'}</option>`).join('')+'</optgroup>';
+ });
+ return h;
+}
+function renderSlots(){
+ $('#slots').innerHTML=SLOTS.map(([id,name,th])=>{
+  const rows=st.eq[id]||[{},{}];
+  return `<div class="slot" data-id="${id}"><h3>${name}<small>Affix ใหม่ ${rows.filter(r=>r.n).length}/2</small></h3>`+
+  [0,1].map(i=>{const r=rows[i]||{};const o=rows[1-i]||{};const a=AFF[r.n];
+   return `<div class="row" data-i="${i}"><select aria-label="${name} แถว ${i+1}">${options(th,r.n,o.n)}</select><input type="number" step="0.01" min="0" aria-label="ค่า %" value="${a?(r.v??a.v):''}" ${a?'':'disabled'}><button type="button" title="ถอด" aria-label="ถอด">×</button>${a?`<div class="eff">${a.d.replace('{v}','X')} · สาย${a.set}</div>`:''}</div>`}).join('')+'</div>';
+ }).join('');
+}
+$('#slots').addEventListener('change',e=>{
+ const slot=e.target.closest('.slot'),row=e.target.closest('.row');if(!slot||!row)return;
+ const id=slot.dataset.id,i=+row.dataset.i;st.eq[id]=st.eq[id]||[{},{}];
+ if(e.target.tagName==='SELECT'){st.eq[id][i]=e.target.value?{n:e.target.value,v:AFF[e.target.value].v}:{};renderSlots()}
+ update();
+});
+$('#slots').addEventListener('input',e=>{
+ if(e.target.tagName!=='INPUT')return;const slot=e.target.closest('.slot'),row=e.target.closest('.row');
+ const r=st.eq[slot.dataset.id][+row.dataset.i];r.v=e.target.value===''?0:+e.target.value;update();
+});
+$('#slots').addEventListener('click',e=>{
+ if(e.target.tagName!=='BUTTON')return;const slot=e.target.closest('.slot'),row=e.target.closest('.row');
+ if(st.eq[slot.dataset.id])st.eq[slot.dataset.id][+row.dataset.i]={};renderSlots();update();
+});
+$('#clear').addEventListener('click',()=>{st.eq={};renderSlots();update()});
+
+function calc(){
+ const inst={};
+ SLOTS.forEach(([id,name])=>(st.eq[id]||[]).forEach(r=>{if(r&&r.n){(inst[r.n]=inst[r.n]||[]).push({v:+r.v||0,slot:name})}}));
+ const counts=DATA.map(s=>({set:s.set,per:s.per,n:s.affs.filter(a=>inst[a.n]).length}));
+ const max=Math.max(0,...counts.map(c=>c.n));
+ const top=counts.filter(c=>c.n===max&&max>=2);
+ const act=top[0]||null;const bonus=act?act.per*(act.n-1):0;
+ const res=Object.entries(inst).map(([n,arr])=>{
+  const a=AFF[n];arr.sort((x,y)=>y.v-x.v);
+  const base=arr.reduce((t,x,i)=>t+x.v*STACK[Math.min(i,3)],0);
+  const boosted=act&&a.set===act.set;
+  return {n,a,arr,base,val:base*(boosted?1+bonus/100:1),boosted};
+ });
+ const S=k=>+st.stats[k]||0,V=n=>{const r=res.find(x=>x.n===n);return r?r.val/100:0};
+ const dwHP=S('mp')*V('of Deep Waters');const hp=S('hp')+dwHP;
+ const heartyA=hp*V('Hearty'),iron=S('def')*V('Ironhewn'),brisk=S('aspd')*V('Brisk');
+ const tot={atk:heartyA+iron+brisk,matk:heartyA+iron+brisk+S('mp')*V('of the Cistern'),hp:dwHP,
+  cdmg:Math.floor(S('hit')/100)*V('Exacting')*100,crit:Math.floor(S('flee')/100)*V('Lithe')*100,amp:S('crit')*V('Auguring')*100};
+ return {res,counts,act,bonus,top,tot};
+}
+function update(){
+ saveLocal();
+ const c=calc();
+ $('#slots').querySelectorAll('.slot').forEach(el=>{const n=(st.eq[el.dataset.id]||[]).filter(r=>r&&r.n).length;el.querySelector('h3 small').textContent=`Affix ใหม่ ${n}/2`});
+ $('#active').innerHTML=c.act?`<div class="active"><b>สาย${c.act.set} · ${c.act.n} แบบ</b><p>Affix ทุกตัวในสายนี้แรงขึ้น +${c.bonus}% (ครบ 5 = +${c.act.per*4}%)</p></div>`+(c.top.length>1?`<p class="warn">⚠ มีหลายสายเท่ากัน (${c.top.map(t=>'สาย'+t.set).join(', ')}) · วิกิไม่ได้บอกว่าเกมเลือกสายไหน หน้านี้คิดให้สาย${c.act.set}</p>`:''):'<p class="empty">ยังไม่มีสายทำงาน · ต้องใส่ Affix สายเดียวกันคนละชื่ออย่างน้อย 2 แบบ</p>';
+ $('#bars').innerHTML=c.counts.map(x=>`<div class="bar${c.act&&x.set===c.act.set?' on':''}"><span>สาย${x.set}</span><i><span style="width:${x.n*20}%"></span></i><em>${x.n}/5 · +${x.n>=2?x.per*(x.n-1):0}%</em></div>`).join('');
+ const t=c.tot,T=[['ATK',t.atk,''],['MATK',t.matk,''],['HP',t.hp,''],['Crit Damage',t.cdmg,'%'],['CRIT',t.crit,''],['Spell Amp',t.amp,'%']];
+ $('#totals').innerHTML=T.map(([l,v,u])=>`<div><small>${l}</small><b>+${u?fmt(v):num(v)}${u}</b></div>`).join('');
+ $('#list').innerHTML=c.res.length?c.res.map(r=>{
+  const w=[];if(r.arr.length>1)w.push(`ใส่ ${r.arr.length} ชิ้น: ${r.arr.map((x,i)=>`${x.slot} ${fmt(x.v)}% นับ ${STACK[Math.min(i,3)]*100}%`).join(' · ')}`);
+  if(r.n==='Winnowing')w.push('ใช้กับผู้เล่นไม่ได้ และไม่รวม Elite กับบอส');
+  return `<div class="item${r.boosted?' boost':''}"><div class="h">${r.n}<span>${fmt(r.val)}%${r.boosted?' ⬆':''}</span></div><p>${r.a.d.replace('{v}',fmt(r.val))}</p>${w.map(x=>`<p class="warn">${x}</p>`).join('')}</div>`}).join(''):'<p class="empty">ยังไม่ได้ใส่ Affix</p>';
+ return c;
+}
+
+$('#save').addEventListener('click',async()=>{
+ const c=update(),t=c.tot;const btn=$('#save');
+ const eqRows=SLOTS.map(([id,name])=>{const r=(st.eq[id]||[]).filter(x=>x&&x.n);return `<tr><td>${name}</td><td>${r.length?r.map(x=>`${x.n} ${fmt(+x.v||0)}%`).join('<br>'):'<span style="color:#9bb7ba">—</span>'}</td></tr>`}).join('');
+ const statsTxt=STATS.filter(([k])=>st.stats[k]).map(([k,l])=>`${l} ${num(+st.stats[k])}`).join(' · ');
+ $('#shot').innerHTML=`<h1>${(st.name||'บิ้ว Essence').replace(/[<>&]/g,'')}</h1><div class="sub">Binder Town · ตัวจัด Essence · ${new Date().toLocaleDateString('th-TH')}${statsTxt?' · '+statsTxt:''}</div>
+ <div class="g"><div class="box"><h2>ของที่ใส่</h2><table>${eqRows}</table></div>
+ <div><div class="act">${c.act?`<b>สาย${c.act.set} · ${c.act.n} แบบ</b><div>Affix ในสายนี้แรงขึ้น +${c.bonus}%</div>`:'<b>ไม่มีสายทำงาน</b>'}</div>
+ <div class="t">${[['ATK',t.atk],['MATK',t.matk],['HP',t.hp]].map(([l,v])=>`<div><small>${l}</small><b>+${num(v)}</b></div>`).join('')}${[['Crit Dmg',t.cdmg],['CRIT',t.crit],['Spell Amp',t.amp]].map(([l,v])=>`<div><small>${l}</small><b>+${fmt(v)}${l==='CRIT'?'':'%'}</b></div>`).join('')}</div>
+ <div class="box"><h2>ผลทั้งหมด</h2>${c.res.map(r=>`<p class="it${r.boosted?' up':''}"><b>${r.n} ${fmt(r.val)}%${r.boosted?' ⬆':''}</b> — ${r.a.d.replace('{v}',fmt(r.val))}${r.arr.length>1?` (ใส่ ${r.arr.length} ชิ้น)`:''}</p>`).join('')||'<p class="it">—</p>'}</div></div></div>
+ <div class="foot">⬆ = ได้โบนัสสาย · ชื่อซ้ำหลายชิ้นนับ 100% / 50% / 25% · ข้อมูลจาก wiki.bindertowngame.com · hawk123456789.github.io/binder-essence</div>`;
+ btn.disabled=true;btn.textContent='กำลังสร้างภาพ…';
+ try{
+  await document.fonts.ready;
+  const cv=await html2canvas($('#shot'),{backgroundColor:'#0a1a1d',scale:2,useCORS:true});
+  const url=cv.toDataURL('image/png');$('#mimg').src=url;$('#modal').classList.add('on');
+  try{const a=document.createElement('a');a.download=(st.name||'essence-build').replace(/[^\wก-๙-]+/g,'_')+'.png';a.href=url;a.click()}catch(e){}
+ }catch(e){btn.textContent='สร้างภาพไม่สำเร็จ';await new Promise(r=>setTimeout(r,1500))}
+ btn.disabled=false;btn.textContent='บันทึกเป็นภาพ';
+});
+$('#mclose').addEventListener('click',()=>$('#modal').classList.remove('on'));
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')e.target.classList.remove('on')});
+renderSlots();update();
+</script>
+</body>
+</html>
