@@ -148,8 +148,16 @@ try{const s=JSON.parse(localStorage.getItem('bt-planner')||'null');if(s&&s.eq)st
 const saveLocal=()=>{try{localStorage.setItem('bt-planner',JSON.stringify(st))}catch(e){}};
 
 const $=s=>document.querySelector(s);
-$('#stats').innerHTML=STATS.map(([k,l])=>`<label>${l}<input type="number" min="0" inputmode="numeric" data-k="${k}" value="${st.stats[k]??''}"></label>`).join('');
-$('#stats').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;st.stats[k]=e.target.value===''?'':+e.target.value;update()});
+const show=v=>v===''||v==null?'':(+v).toLocaleString('en-US',{maximumFractionDigits:2});
+const parse=t=>{const c=String(t).replace(/,/g,'').replace(/[^0-9.]/g,'');if(c==='')return '';const n=parseFloat(c);return isNaN(n)?'':n};
+$('#stats').innerHTML=STATS.map(([k,l])=>`<label>${l}<input type="text" inputmode="decimal" autocomplete="off" data-k="${k}" value="${show(st.stats[k])}" placeholder="0"></label>`).join('');
+$('#stats').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;
+ const el=e.target,raw=el.value,pos=el.selectionStart,before=raw.slice(0,pos).replace(/[^0-9.]/g,'').length;
+ let c=raw.replace(/[^0-9.]/g,'');const d=c.indexOf('.');if(d>-1)c=c.slice(0,d+1)+c.slice(d+1).replace(/\./g,'').slice(0,2);
+ st.stats[k]=parse(c);
+ const [i,f]=c.split('.');const out=(i?(+i).toLocaleString('en-US'):(f!==undefined?'0':''))+(f!==undefined?'.'+f:'');
+ el.value=out;let n=0,p2=0;while(p2<out.length&&n<before){if(/[0-9.]/.test(out[p2]))n++;p2++}el.setSelectionRange(p2,p2);
+ update()});
 $('#bname').value=st.name||'';
 $('#bname').addEventListener('input',e=>{st.name=e.target.value;saveLocal()});
 
@@ -167,7 +175,7 @@ function renderSlots(){
   const rows=st.eq[id]||[{},{}];
   return `<div class="slot" data-id="${id}"><h3>${name}<small>Affix ใหม่ ${rows.filter(r=>r.n).length}/2</small></h3>`+
   [0,1].map(i=>{const r=rows[i]||{};const o=rows[1-i]||{};const a=AFF[r.n];
-   return `<div class="row" data-i="${i}"><select aria-label="${name} แถว ${i+1}">${options(th,r.n,o.n)}</select><input type="number" step="0.01" min="0" aria-label="ค่า %" value="${a?(r.v??a.v):''}" ${a?'':'disabled'}><button type="button" title="ถอด" aria-label="ถอด">×</button>${a?`<div class="eff">${a.d.replace('{v}','X')} · สาย${a.set}</div>`:''}</div>`}).join('')+'</div>';
+   return `<div class="row" data-i="${i}"><select aria-label="${name} แถว ${i+1}">${options(th,r.n,o.n)}</select><input type="number" step="any" min="0" inputmode="decimal" aria-label="ค่า %" value="${a?(r.v??a.v):''}" ${a?'':'disabled'}><button type="button" title="ถอด" aria-label="ถอด">×</button>${a?`<div class="eff">${a.d.replace('{v}','X')} · สาย${a.set}</div>`:''}</div>`}).join('')+'</div>';
  }).join('');
 }
 $('#slots').addEventListener('change',e=>{
